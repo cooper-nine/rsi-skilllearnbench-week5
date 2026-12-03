@@ -1,0 +1,228 @@
+[
+  {
+    "type": "checkpoint",
+    "stage": "requirements",
+    "output": {
+      "sheet_names": [
+        "Task",
+        "Data"
+      ],
+      "H46_formula": "=ROUND(QUARTILE(H$35:H$40, 1), 1)",
+      "H46_cached_value": null
+    }
+  },
+  {
+    "type": "checkpoint",
+    "stage": "read",
+    "output": {
+      "formulas_mode": {
+        "Task": {
+          "H46": {
+            "formula": "=ROUND(QUARTILE(H$35:H$40, 1), 1)",
+            "value": "=ROUND(QUARTILE(H$35:H$40, 1), 1)"
+          },
+          "I46": {
+            "formula": "=ROUND(QUARTILE(I$35:I$40, 1), 1)",
+            "value": "=ROUND(QUARTILE(I$35:I$40, 1), 1)"
+          },
+          "J46": {
+            "formula": "=ROUND(QUARTILE(J$35:J$40, 1), 1)",
+            "value": "=ROUND(QUARTILE(J$35:J$40, 1), 1)"
+          },
+          "K46": {
+            "formula": "=ROUND(QUARTILE(K$35:K$40, 1), 1)",
+            "value": "=ROUND(QUARTILE(K$35:K$40, 1), 1)"
+          },
+          "L46": {
+            "formula": "=ROUND(QUARTILE(L$35:L$40, 1), 1)",
+            "value": "=ROUND(QUARTILE(L$35:L$40, 1), 1)"
+          },
+          "H47": {
+            "formula": "=ROUND(QUARTILE(H$35:H$40, 3), 1)",
+            "value": "=ROUND(QUARTILE(H$35:H$40, 3), 1)"
+          },
+          "I47": {
+            "formula": "=ROUND(QUARTILE(I$35:I$40, 3), 1)",
+            "value": "=ROUND(QUARTILE(I$35:I$40, 3), 1)"
+          },
+          "J47": {
+            "formula": "=ROUND(QUARTILE(J$35:J$40, 3), 1)",
+            "value": "=ROUND(QUARTILE(J$35:J$40, 3), 1)"
+          },
+          "K47": {
+            "formula": "=ROUND(QUARTILE(K$35:K$40, 3), 1)",
+            "value": "=ROUND(QUARTILE(K$35:K$40, 3), 1)"
+          },
+          "L47": {
+            "formula": "=ROUND(QUARTILE(L$35:L$40, 3), 1)",
+            "value": "=ROUND(QUARTILE(L$35:L$40, 3), 1)"
+          }
+        },
+        "Data": {
+          "H46": {
+            "formula": null,
+            "value": 17.6389135194575
+          },
+          "I46": {
+            "formula": null,
+            "value": 21.5595300412865
+          },
+          "J46": {
+            "formula": null,
+            "value": 31.0006075870423
+          },
+          "K46": {
+            "formula": null,
+            "value": 28.6160267111733
+          },
+          "L46": {
+            "formula": null,
+            "value": 23.9332059708389
+          },
+          "H47": {
+            "formula": null,
+            "value": 21.3291891227321
+          },
+          "I47": {
+            "formula": null,
+            "value": 26.8010743987642
+          },
+          "J47": {
+            "formula": null,
+            "value": 41.0858143361495
+          },
+          "K47": {
+            "formula": null,
+            "value": 35.8851537876201
+          },
+          "L47": {
+            "formula": null,
+            "value": 31.08212281738
+          }
+        }
+      },
+      "values_mode": {
+        "Task": {
+          "H46": {
+            "formula": null,
+            "value": null
+          },
+          "I46": {
+            "formula": null,
+            "value": null
+          },
+          "J46": {
+            "formula": null,
+            "value": null
+          },
+          "K46": {
+            "formula": null,
+            "value": null
+          },
+          "L46": {
+            "formula": null,
+            "value": null
+          },
+          "H47": {
+            "formula": null,
+            "value": null
+          },
+          "I47": {
+            "formula": null,
+            "value": null
+          },
+          "J47": {
+            "formula": null,
+            "value": null
+          },
+          "K47": {
+            "formula": null,
+            "value": null
+          },
+          "L47": {
+            "formula": null,
+            "value": null
+          }
+        },
+        "Data": {
+          "H46": {
+            "formula": null,
+            "value": 17.6389135194575
+          },
+          "I46": {
+            "formula": null,
+            "value": 21.5595300412865
+          },
+          "J46": {
+            "formula": null,
+            "value": 31.0006075870423
+          },
+          "K46": {
+            "formula": null,
+            "value": 28.6160267111733
+          },
+          "L46": {
+            "formula": null,
+            "value": 23.9332059708389
+          },
+          "H47": {
+            "formula": null,
+            "value": 21.3291891227321
+          },
+          "I47": {
+            "formula": null,
+            "value": 26.8010743987642
+          },
+          "J47": {
+            "formula": null,
+            "value": 41.0858143361495
+          },
+          "K47": {
+            "formula": null,
+            "value": 35.8851537876201
+          },
+          "L47": {
+            "formula": null,
+            "value": 31.08212281738
+          }
+        }
+      },
+      "cache_lost_check": {
+        "H46_formula": "=ROUND(QUARTILE(H$35:H$40, 1), 1)",
+        "H46_value_data_only": null,
+        "lost_numeric_cache": true
+      }
+    }
+  },
+  {
+    "type": "checkpoint",
+    "stage": "calculate",
+    "output": {
+      "recalculated_values": {
+        "H46": 11.6,
+        "I46": 3.3,
+        "J46": 12.8,
+        "K46": 21.5,
+        "L46": 15.4,
+        "H47": 13.9,
+        "I47": 7.6,
+        "J47": 24.1,
+        "K47": 29.1,
+        "L47": 22.6
+      },
+      "output_path": "/root/gdp.xlsx"
+    }
+  },
+  {
+    "type": "checkpoint",
+    "stage": "verify",
+    "output": {
+      "file": "/root/gdp.xlsx",
+      "sample_cell": "H46",
+      "sheet": "Task",
+      "formula_mode_value": "=ROUND(QUARTILE(H$35:H$40, 1), 1)",
+      "formula_mode_formula": null,
+      "cached_value": 11.6
+    }
+  }
+]

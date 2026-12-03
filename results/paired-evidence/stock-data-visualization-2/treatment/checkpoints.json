@@ -1,0 +1,50 @@
+[
+  {
+    "type": "checkpoint",
+    "stage": "prepare",
+    "output": {
+      "loader": "json",
+      "checkpoint": "Identified stock-descriptions.json as the primary source for company details (ticker, name, sector, marketCap) to be loaded via d3.json for the bubble chart and data table.",
+      "description": "stock-descriptions.json"
+    }
+  },
+  {
+    "type": "checkpoint",
+    "stage": "render",
+    "output": {
+      "edits": [
+        {
+          "file": "js/visualization.js",
+          "old": "const stocks = await d3.json('data/stock-descriptions.json');",
+          "new": "let stocks = await d3.json('data/stock-descriptions.json');\n  stocks = stocks.map(s => ({\n    ...s,\n    isETF: s.sector === 'ETF' || s.ticker.startsWith('SPY') || s.ticker.startsWith('QQQ') || s.ticker.startsWith('IWM') || s.ticker.startsWith('DIA'),\n    name: s.name || s.ticker,\n    marketCap: s.marketCap && !isNaN(+s.marketCap) ? +s.marketCap : null\n  }));"
+        }
+      ],
+      "checkpoint": "Normalized stock data to include isETF, name, and numeric marketCap while preserving all fields, handling missing properties and string-to-number conversion as required."
+    }
+  },
+  {
+    "type": "checkpoint",
+    "stage": "interact",
+    "output": {
+      "edits": [
+        {
+          "file": "css/style.css",
+          "old": ".tooltip {\n  position: absolute;\n  background: rgba(0, 0, 0, 0.8);\n  color: white;\n  padding: 8px 12px;\n  border-radius: 4px;\n  font-size: 12px;\n  pointer-events: none;\n  opacity: 0;\n  transition: opacity 0.2s;\n  z-index: 1000;\n}",
+          "new": ".tooltip {\n  position: absolute;\n  background: rgba(0, 0, 0, 0.8);\n  color: white;\n  padding: 8px 12px;\n  border-radius: 4px;\n  font-size: 12px;\n  pointer-events: none;\n  opacity: 0;\n  transition: opacity 0.2s;\n  z-index: 1000;\n}\n.tooltip.visible {\n  opacity: 1;\n}"
+        }
+      ],
+      "checkpoint": "Added .tooltip.visible CSS rule to enable opacity transition when JS toggles the visible class on hover."
+    }
+  },
+  {
+    "type": "checkpoint",
+    "stage": "verify",
+    "output": {
+      "ready": true,
+      "artifact": "output/index.html",
+      "checks": [
+        "JS correctly hides tooltips for ETFs and shows them for other stocks using the 'visible' class; CSS makes .tooltip.visible opaque with opacity: 1"
+      ]
+    }
+  }
+]
