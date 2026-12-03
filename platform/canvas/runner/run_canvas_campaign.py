@@ -392,7 +392,7 @@ def solve_staged(directory, case, graph, server, key):
             inventory = docker("exec", name, "python3", "-c", inventory_code, capture_output=True)
             if inventory.returncode == 0:
                 workbook_inventory = json.loads(inventory.stdout)
-            if instance in (1, 4, 5):
+            if not generated and instance in (1, 4, 5):
                 prior = OUTPUT / "platform/cc54c237-f68e-4024-a4eb-8573f9346620" / task
                 corrected = OUTPUT / "platform/e5a14c7d-2c36-4d59-b48e-2a0cee2650f8" / task
                 if instance == 5 and (corrected / "run.json").is_file() and (corrected / "calculate-1.py").is_file():
@@ -472,6 +472,8 @@ def solve_staged(directory, case, graph, server, key):
                             + (" The local D3 library is at /tmp/d3.v6.min.js."
                                if family == "stock-data-visualization" else "")
                         )
+                    if workbook_inventory is not None and generated:
+                        sources["original_workbook_labels"] = workbook_inventory
                     if workbook_inventory is not None and stage in ("read", "calculate"):
                         sources["original_workbook_labels"] = workbook_inventory
                         sources["observed_layout"] = (
@@ -563,6 +565,12 @@ def solve_staged(directory, case, graph, server, key):
                         task_context = "Implement only this node's contract:\n" + contract
                         if node is nodes[-1]:
                             task_context += "\nFinal artifact: /root/" + Path(result_file).name
+                            if family != "earthquake-plate-calculation":
+                                task_context += (
+                                    "\nOriginal task and exact final artifact requirements:\n" + instructions
+                                    + "\nUse the preceding nodes' results. Preserve the exact required field "
+                                    "names, value types, files and paths. Implement only the final-stage contract."
+                                )
                         if node is nodes[-1] and family == "earthquake-plate-calculation":
                             task_context += "\nRequired answer fields:\n" + "\n".join(
                                 line for line in instructions.splitlines() if line.startswith("- `")
