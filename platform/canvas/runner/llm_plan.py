@@ -35,7 +35,7 @@ def compile_plan(plan, skills):
             stage_input = "\n".join(stage_input)
         stage = dict(stage, input=stage_input)
         for field, value in stage.items():
-            if not isinstance(value, str) or not value.strip() or len(value) > 1500:
+            if not isinstance(value, str) or not value.strip() or len(value) > (6000 if field == 'input' else 1500):
                 raise ValueError(f"Stage {number}: invalid {field}")
         name = stage["id"]
         if not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", name):

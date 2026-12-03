@@ -190,7 +190,15 @@ def run_llm_pilot(directory, request):
             "Read their actual interfaces or query the original TSVs directly."
         )
     if family == "stock-data-visualization":
-        layout["format_notes"] = "The local D3 v6.7.0 library is provided at /tmp/d3.v6.min.js."
+        stock_directory = dataset / "environment" / "data"
+        descriptions = sorted(path.name for path in stock_directory.glob("stock-descriptions.*"))
+        layout["input_files"] = ["/root/data/" + name for name in descriptions] + ["/root/data/indiv-stock/"]
+        layout["format_notes"] = (
+            "Use the actual description file and its format from input_files, even if the task "
+            "examples mention CSV. Inspect field names before parsing; fail on an empty dataset. "
+            "Use the matching d3.json, d3.tsv or d3.csv loader if loading the source in the browser. "
+            "The local D3 v6.7.0 library is provided at /tmp/d3.v6.min.js."
+        )
     if family == "earthquake-plate-calculation":
         input_files = {}
         for path in sorted((dataset / "environment").glob("*.json")):

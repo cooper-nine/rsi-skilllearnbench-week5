@@ -84,3 +84,11 @@ python .\rsi-skilllearnbench-week4\prepare.py --workspace .\upstream-sparse --in
 先用 prepare.py 部署或更新运行器。该模式读取原始题面、输入文件名与整份参考 Skill。规划模型决定 2–6 个节点的数量、职责、输入输出及顺序。运行器根据模型返回的顺序生成边，统一设置每节点至多一次重试。通过校验后，从原始数据开始执行所有节点，并用原 Docker verifier 判分。生成模式不会复用历史地震检查点。
 
 每次运行保留 planning-input.json、planning-output.json、生成的逐题执行图、节点 run.json 及最终 results.json。规划失败时查看 planning-error.json。当前离线验证已覆盖生成图校验、模式分发及执行器交接。真实实验需要可达的百炼 API 和运行中的 Docker。
+
+## 第四周十题自主编排
+
+启动已配置的 Next.js Platform 和 Spring Boot 后，在本仓库根目录运行：
+
+    python run-llm-cases.py <已准备的基准工作区> --origin http://127.0.0.1:3013
+
+该命令按 qwen/cases.json 提交十题。可重复传入 --target 参数只复跑指定题目。批次清单位于基准工作区的 output/qwen_rsi_flow 目录。十题全部收到官方通过才返回退出码 0。
