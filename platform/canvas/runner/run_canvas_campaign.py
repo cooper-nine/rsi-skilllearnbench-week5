@@ -182,6 +182,13 @@ def run_llm_pilot(directory, request):
     layout = {"input_files": ["/root/" + path.relative_to(dataset / "environment").as_posix()
                               for path in sorted((dataset / "environment").rglob("*"))
                               if path.is_file() and path.name != "Dockerfile"]}
+    if family == "financial-analysis":
+        layout["format_notes"] = (
+            "The input ZIPs are extracted under /root/2025-q2 and /root/2025-q3. "
+            "COVERPAGE.tsv and INFOTABLE.tsv are directly inside each directory. "
+            "Reference Skill scripts are installed in /root/scripts. "
+            "Read their actual interfaces or query the original TSVs directly."
+        )
     if family == "stock-data-visualization":
         layout["format_notes"] = "The local D3 v6.7.0 library is provided at /tmp/d3.v6.min.js."
     if family == "earthquake-plate-calculation":
@@ -351,6 +358,11 @@ def solve_staged(directory, case, graph, server, key):
     docker("run", "-d", "--name", name, baseline_image(family, instance),
            "sleep", 1200, check=True, stdout=subprocess.DEVNULL)
     try:
+        if family == "financial-analysis" and generated:
+            docker("exec", name, "mkdir", "-p", "/root/scripts", check=True)
+            skill_root = ROOT / "skills/human_authored" / family
+            for helper in sorted(skill_root.glob("*/scripts/*.py")):
+                docker("cp", helper, f"{name}:/root/scripts/{helper.name}", check=True)
         if family == "stock-data-visualization":
             library = ROOT / "qwen/vendor/d3.v6.min.js"
             digest = hashlib.sha256(library.read_bytes()).hexdigest()
@@ -590,6 +602,9 @@ def solve_staged(directory, case, graph, server, key):
                         raise ValueError(
                             f"Expected one JSON object or array on stdout; got {stdout!r}"
                         ) from exc
+                    if generated and isinstance(result, dict) and result.get("error"):
+                        stderr = run_result.stderr.decode(errors="replace")[-800:]
+                        raise ValueError(f"Node reported {result['error']}: {stderr}")
                     if not isinstance(result, (dict, list)) or not result:
                         raise ValueError("The output contract requires a nonempty JSON object or array")
                     if family == "weighted-gdp-calculation" and instance == 5 and stage == "verify":
