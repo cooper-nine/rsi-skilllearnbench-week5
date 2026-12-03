@@ -1,0 +1,13 @@
+[
+  {
+    "family": "weighted-gdp-calculation",
+    "instance": 5,
+    "baseline_passed": false,
+    "baseline_run": "20261118-150937-21cedf",
+    "treatment_run": "weighted-gdp-calculation-5",
+    "treatment_origin": "platform",
+    "platform_run_id": "9215d340-d955-45a1-884f-1d2ffd0f4c1a",
+    "treatment_passed": null,
+    "status": "infrastructure_error"
+  }
+]

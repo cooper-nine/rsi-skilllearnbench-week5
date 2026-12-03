@@ -1,0 +1,13 @@
+[
+  {
+    "family": "financial-analysis",
+    "instance": 1,
+    "baseline_passed": false,
+    "baseline_run": "20261118-114709-707627",
+    "treatment_run": "financial-analysis-1",
+    "treatment_origin": "platform",
+    "platform_run_id": "a4cef322-1178-46da-bdca-5c07b4dc9b70",
+    "treatment_passed": false,
+    "status": "valid"
+  }
+]

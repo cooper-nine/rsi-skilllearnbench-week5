@@ -1,0 +1,41 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 2,
+            "passed": 1,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796314374.703193,
+            "stop": 1796314374.7639625
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_file_exists",
+                "status": "passed",
+                "duration": 0.00040150199993149727,
+                "start": 1796314374.7569835,
+                "stop": 1796314374.7575908,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_answer_quality",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005037600000150633,
+                "start": 1796314374.7577565,
+                "stop": 1796314374.7637947,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_answer_quality():\n        \"\"\"Test that the outputs are correct.\"\"\"\n        ground_truth = json.load(open(GROUND_TRUTH))\n        answers = json.load(open(OUTPUT_FILE))\n        # Check that all questions are answered\n>       assert \"q1_answer\" in answers\nE       AssertionError: assert 'q1_answer' in {'analysis_quarter': '2025-q3', 'berkshire_top5_cusips': [], 'palantir_cusip': '69608A108', 'palantir_top3_holders': [], ...}\n\n/tests/test_outputs.py:25: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "family": "earthquake-plate-calculation",
+    "instance": 5,
+    "baseline_passed": false,
+    "baseline_run": "20261118-122708-583ff7",
+    "treatment_run": "earthquake-plate-calculation-5",
+    "treatment_origin": "platform",
+    "platform_run_id": "e2153a57-4140-4893-9236-b47994d63c5b",
+    "treatment_passed": true,
+    "status": "valid"
+  }
+]

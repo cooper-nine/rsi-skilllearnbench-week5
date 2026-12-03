@@ -1,0 +1,41 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 2,
+            "passed": 1,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796314716.041084,
+            "stop": 1796314716.0537832
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_file_exists",
+                "status": "passed",
+                "duration": 0.00021903900005781907,
+                "start": 1796314716.0472913,
+                "stop": 1796314716.047628,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_answer_quality",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003993089998175492,
+                "start": 1796314716.0477214,
+                "stop": 1796314716.0536692,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_answer_quality():\n        \"\"\"Test that the outputs are correct.\"\"\"\n        ground_truth = json.load(open(GROUND_TRUTH))\n        answers = json.load(open(OUTPUT_FILE))\n        # Check that all questions are answered\n>       assert \"q1_answer\" in answers\nE       AssertionError: assert 'q1_answer' in {'nvidia_top_5_managers': ['NVIDIA CORPORATION', 'NVIDIA CORP', 'NVIDIA Corp', 'NVIDIA CORP COM', 'Nvidia Corp'], 'pershing_top_3_increased_cusips': ['02079K107', '44267T102', '11271J107'], 'soros_aum': 3024329449.0}\n\n/tests/test_outputs.py:25: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

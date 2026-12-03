@@ -216,13 +216,18 @@ def run_llm_pilot(directory, request):
                 "If counting events by plate, verify the maximum count is positive and report it in the checkpoint."
             ),
         }
-    write(directory / "planning-input.json", {"rule": PLAN_RULE, "task": task,
+    rule = (
+        PLAN_RULE + " Allowed skill identifiers exactly: " + ", ".join(source)
+        + ". Every output must be one unique string naming a checkpoint, even if it contains "
+        "multiple artifacts. Describe those artifacts inside guidance as text."
+    )
+    write(directory / "planning-input.json", {"rule": rule, "task": task,
                                               "sources": source, "files": layout})
     with campaign_lock():
         server, key = start(STATE)
         try:
             try:
-                response, usage = api(server, key, PLAN_RULE, task, {}, source, layout)
+                response, usage = api(server, key, rule, task, {}, source, layout)
                 write(directory / "planning-output.json", {"response": response, "usage": usage})
                 spec = compile_plan(response, source)
             except (OSError, ValueError, KeyError) as exc:
