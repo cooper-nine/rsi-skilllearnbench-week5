@@ -1,4 +1,4 @@
-"""Build a bounded, model-authored sequential graph for the earthquake pilot."""
+"""Build a bounded, model-authored sequential graph for benchmark tasks."""
 import hashlib
 import re
 
@@ -8,7 +8,7 @@ PLAN_RULE = (
     "Design a sequential workflow for this task using the supplied reference Skill. "
     "Choose two to six stages. Return an object with a stages array. Each stage must "
     "have id, skill, output, and guidance string fields, plus input as a string or list of strings. Use unique lowercase "
-    "identifiers of at most 64 characters with letters, digits, hyphens or underscores, and the supplied skill name. Each stage receives original files and "
+    "identifiers of at most 64 characters with letters, digits, hyphens or underscores, and one of the supplied skill names. Each stage receives original files and "
     "the previous stage's JSON checkpoint. The last stage must write the requested "
     "answer file and print a JSON checkpoint. Do not assume checkpoint names are files. "
     "Treat the task objective as primary if a field description conflicts with it. "
@@ -18,13 +18,12 @@ PLAN_RULE = (
 )
 
 
-def compile_plan(plan, skill_text):
+def compile_plan(plan, skills):
     stages = plan.get("stages") if isinstance(plan, dict) else None
     if not isinstance(stages, list) or not 2 <= len(stages) <= 6:
         raise ValueError("Expected two to six stages")
     nodes = []
     seen = set()
-    digest = hashlib.sha256(skill_text.encode("utf8")).hexdigest()
     for number, stage in enumerate(stages, 1):
         fields = {"id", "skill", "input", "output", "guidance"}
         if not isinstance(stage, dict) or stage.keys() != fields:
@@ -44,8 +43,10 @@ def compile_plan(plan, skill_text):
         name = name.replace("-", "_")
         if name in seen:
             raise ValueError(f"Stage {number}: repeated id {name!r}")
-        if stage["skill"] != SKILL:
+        if stage["skill"] not in skills:
             raise ValueError(f"Stage {number}: unknown Skill {stage['skill']!r}")
+        skill_text = skills[stage["skill"]]
+        digest = hashlib.sha256(skill_text.encode("utf8")).hexdigest()
         seen.add(name)
         nodes.append(dict(stage, id=f"llm_{name}", text=skill_text, sourceSha256=digest))
     return {

@@ -75,7 +75,7 @@ python .\rsi-skilllearnbench-week4\prepare.py --workspace .\upstream-sparse --in
 
 ## LLM 自主编排试点
 
-当前接入地震第 1、5 题。将以下 structure JSON 交给原 Spring Boot 的 RSI_WEEK4_CANVAS 入口，并使用既有的应用认证方式及平台运行 token。
+入口接受 qwen/cases.json 的十道第四周题目，以及地震第 1 题。将以下 structure JSON 交给原 Spring Boot 的 RSI_WEEK4_CANVAS 入口，并使用既有的应用认证方式及平台运行 token。
 
 ```json
 {"mode":"llm-plan","target":"earthquake-plate-calculation-5"}

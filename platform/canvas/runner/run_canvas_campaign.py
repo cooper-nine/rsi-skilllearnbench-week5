@@ -163,47 +163,52 @@ def solve(directory, graphs, cases):
 
 
 def run_llm_pilot(directory, request):
-    from llm_plan import PILOT, PLAN_RULE, SKILL, compile_plan
+    from llm_plan import PLAN_RULE, compile_plan
     from platform_finance import api
 
     target = request.get("target")
-    if target not in (PILOT, "earthquake-plate-calculation-1"):
-        raise ValueError(f"Unsupported LLM pilot target: {target}")
-    family = "earthquake-plate-calculation"
-    if target == PILOT:
-        case = next(case for case in read(ROOT / "qwen/cases.json")
-                    if f"{case['family']}-{case['instance']}" == target)
-    else:
-        case = dict(family=family, instance=1, baseline_passed=True,
-                    baseline_run="20261118-112615-aa2f8f")
+    cases = read(ROOT / "qwen/cases.json")
+    cases.append(dict(family="earthquake-plate-calculation", instance=1,
+                      baseline_passed=True, baseline_run="20261118-112615-aa2f8f"))
+    case = next((case for case in cases
+                 if f"{case['family']}-{case['instance']}" == target), None)
+    if case is None:
+        raise ValueError(f"Unsupported LLM target: {target}")
+    family = case["family"]
     dataset = ROOT / "tasks" / family / target
-    skill_path = ROOT / "skills/human_authored" / family / SKILL / "SKILL.md"
-    source = {SKILL: skill_path.read_text(encoding="utf8")}
+    source = {path.parent.name: path.read_text(encoding="utf8")
+              for path in sorted((ROOT / "skills/human_authored" / family).glob("*/SKILL.md"))}
     task = (dataset / "instruction.md").read_text(encoding="utf8")
-    input_files = {}
-    for path in sorted((dataset / "environment").glob("*.json")):
-        data = read(path)
-        feature = data["features"][0]
-        input_files[path.name] = {
-            "format": data["type"],
-            "geometry": feature["geometry"]["type"],
-            "feature_keys": sorted(feature),
-            "property_keys": sorted(feature["properties"]),
+    layout = {"input_files": ["/root/" + path.relative_to(dataset / "environment").as_posix()
+                              for path in sorted((dataset / "environment").rglob("*"))
+                              if path.is_file() and path.name != "Dockerfile"]}
+    if family == "stock-data-visualization":
+        layout["format_notes"] = "The local D3 v6.7.0 library is provided at /tmp/d3.v6.min.js."
+    if family == "earthquake-plate-calculation":
+        input_files = {}
+        for path in sorted((dataset / "environment").glob("*.json")):
+            data = read(path)
+            feature = data["features"][0]
+            input_files[path.name] = {
+                "format": data["type"],
+                "geometry": feature["geometry"]["type"],
+                "feature_keys": sorted(feature),
+                "property_keys": sorted(feature["properties"]),
+            }
+        layout = {
+            "input_files": input_files,
+            "format_notes": (
+                "Inputs are GeoJSON FeatureCollections. GeoPandas read_file loads their geometries directly. "
+                "When parsing JSON manually, use shapely.geometry.shape for geometry objects. "
+                "Point coordinate arrays can include depth after longitude and latitude. "
+                "In the earthquake input, id is a top-level feature key, not a properties key. "
+                "Keep the full feature id and do not discard events because properties.id is absent. "
+                "For data loading, reject unexpectedly empty data and report input row counts. "
+                "For spatial joins with within, use earthquake points on the left and plate polygons on the right. "
+                "For polygons on the left, use contains instead. Match CRS before joining. "
+                "If counting events by plate, verify the maximum count is positive and report it in the checkpoint."
+            ),
         }
-    layout = {
-        "input_files": input_files,
-        "format_notes": (
-            "Inputs are GeoJSON FeatureCollections. GeoPandas read_file loads their geometries directly. "
-            "When parsing JSON manually, use shapely.geometry.shape for geometry objects. "
-            "Point coordinate arrays can include depth after longitude and latitude. "
-            "In the earthquake input, id is a top-level feature key, not a properties key. "
-            "Keep the full feature id and do not discard events because properties.id is absent. "
-            "For data loading, reject unexpectedly empty data and report input row counts. "
-            "For spatial joins with within, use earthquake points on the left and plate polygons on the right. "
-            "For polygons on the left, use contains instead. Match CRS before joining. "
-            "If counting events by plate, verify the maximum count is positive and report it in the checkpoint."
-        ),
-    }
     write(directory / "planning-input.json", {"rule": PLAN_RULE, "task": task,
                                               "sources": source, "files": layout})
     with campaign_lock():
@@ -212,7 +217,7 @@ def run_llm_pilot(directory, request):
             try:
                 response, usage = api(server, key, PLAN_RULE, task, {}, source, layout)
                 write(directory / "planning-output.json", {"response": response, "usage": usage})
-                spec = compile_plan(response, source[SKILL])
+                spec = compile_plan(response, source)
             except (OSError, ValueError, KeyError) as exc:
                 write(directory / "planning-error.json", {"error": str(exc)})
                 raise
@@ -326,7 +331,7 @@ def solve_staged(directory, case, graph, server, key):
         "measure": "Read selected plate code and coordinates from prior checkpoint. Measure distance from this event to the edge of that selected plate using the original Skill's projection. Use the original geometry and return the distance and event metadata for verify.",
         "verify": "Use the prior measured distance and event values to write /root/answer.json in the task schema. Resolve the canonical event identifier from the matching original GeoJSON feature's top-level id, preserving the full identifier including its network prefix. Validate units, rounding and timestamp. Do not derive a new distance.",
     }
-    result_file = "answer.json"
+    result_file = "artifacts/answers.json" if family == "financial-analysis" else "answer.json"
     if family == "weighted-gdp-calculation":
         stage_contracts = {
             "requirements": "Read the original task text and workbook layout. Identify required calculations, ranges and final file. Return the contract only.",
@@ -452,6 +457,8 @@ def solve_staged(directory, case, graph, server, key):
                             "Persist every intermediate result requested by this node, and put each "
                             "artifact path under a descriptive key in your stdout JSON. "
                             "Reopen original files if needed. Implement only this node."
+                            + (" The local D3 library is at /tmp/d3.v6.min.js."
+                               if family == "stock-data-visualization" else "")
                         )
                     if workbook_inventory is not None and stage in ("read", "calculate"):
                         sources["original_workbook_labels"] = workbook_inventory
@@ -543,6 +550,8 @@ def solve_staged(directory, case, graph, server, key):
                     if generated:
                         task_context = "Implement only this node's contract:\n" + contract
                         if node is nodes[-1]:
+                            task_context += "\nFinal artifact: /root/" + Path(result_file).name
+                        if node is nodes[-1] and family == "earthquake-plate-calculation":
                             task_context += "\nRequired answer fields:\n" + "\n".join(
                                 line for line in instructions.splitlines() if line.startswith("- `")
                             )
