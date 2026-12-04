@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Visualization Panel -->
+        <div class="visualization-panel">
+            <h2>Stock Bubble Chart</h2>
+            <div id="legend-container"></div>
+            <svg id="bubble-chart"></svg>
+            <div id="tooltip"></div>
+        </div>
+        
+        <!-- Data Panel -->
+        <div class="data-panel">
+            <h2>Stock Data Table</h2>
+            <div style="overflow-y: auto; max-height: 600px;">
+                <table class="data-table" id="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ticker</th>
+                            <th>Full Company Name</th>
+                            <th>Sector</th>
+                            <th>Market Cap</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/d3.v6.min.js"></script>
+    <script src="js/visualization.js"></script>
+</body>
+</html>

@@ -189,14 +189,31 @@ def run_llm_pilot(directory, request):
             "Reference Skill scripts are installed in /root/scripts. "
             "Read their actual interfaces or query the original TSVs directly."
         )
+    if family == "weighted-gdp-calculation":
+        layout["format_notes"] = (
+            "Use the populated cells in the original workbook. Inspect the actual row containing "
+            "numeric year headers and the actual series-code column on each sheet. Restrict each "
+            "lookup to the correct indicator block, with matching index and match ranges. "
+            "Keep formulas in existing Task cells and preserve formatting. Use interoperable Excel "
+            "functions such as INDEX, MATCH, PERCENTILE and SUMPRODUCT. Use the requested result "
+            "units without rounding intermediate values. If possible, test recalculation in the container."
+        )
     if family == "stock-data-visualization":
         stock_directory = dataset / "environment" / "data"
         descriptions = sorted(path.name for path in stock_directory.glob("stock-descriptions.*"))
         layout["input_files"] = ["/root/data/" + name for name in descriptions] + ["/root/data/indiv-stock/"]
         layout["format_notes"] = (
             "Use the actual description file and its format from input_files, even if the task "
-            "examples mention CSV. Inspect field names before parsing; fail on an empty dataset. "
-            "Use the matching d3.json, d3.tsv or d3.csv loader if loading the source in the browser. "
+            "examples mention CSV. The description keys are ticker, sector, full name, and marketCap. "
+            "Keep the full name for tooltips. Normalize ticker whitespace/case for lookup; "
+            "parse numeric marketCap strings and preserve missing caps used to identify ETFs. "
+            "Inspect field names before parsing; fail on an empty dataset. "
+            "The deliverable must include a verbatim recursive copy of /root/data into "
+            "/root/output/data, preserving the stock-descriptions filename and indiv-stock "
+            "subdirectory. Keep derived data separately. If loading the source in the browser, "
+            "use the matching d3.json, d3.tsv or d3.csv loader. "
+            "For the legend, use one visible div containing all source sector labels. Avoid "
+            "empty duplicate legends or separate legend containers for individual sectors. "
             "The local D3 v6.7.0 library is provided at /tmp/d3.v6.min.js."
         )
     if family == "earthquake-plate-calculation":
@@ -487,6 +504,7 @@ def solve_staged(directory, case, graph, server, key):
                         )
                     if workbook_inventory is not None and generated:
                         sources["original_workbook_labels"] = workbook_inventory
+                        sources["workbook_format_notes"] = spec["input_layout"]["format_notes"]
                     if workbook_inventory is not None and stage in ("read", "calculate"):
                         sources["original_workbook_labels"] = workbook_inventory
                         sources["observed_layout"] = (
@@ -584,6 +602,14 @@ def solve_staged(directory, case, graph, server, key):
                                     + "\nUse the preceding nodes' results. Preserve the exact required field "
                                     "names, value types, files and paths. Implement only the final-stage contract."
                                 )
+                        if node is nodes[-1] and family == "stock-data-visualization":
+                            task_context += (
+                                "\nCompose the existing HTML, JS, CSS and data assets from the checkpoints. "
+                                "Inspect which files already exist and only create or patch missing integration. "
+                                "Do not regenerate the complete visualization in this node. "
+                                "Keep Python below 100 lines, avoid f-strings around JS or CSS, "
+                                "and check the output files actually exist before reporting success."
+                            )
                         if node is nodes[-1] and family == "earthquake-plate-calculation":
                             task_context += "\nRequired answer fields:\n" + "\n".join(
                                 line for line in instructions.splitlines() if line.startswith("- `")
@@ -634,6 +660,22 @@ def solve_staged(directory, case, graph, server, key):
                             for cell in ("formula_H43", "formula_H39")
                         ):
                             raise ValueError("Return formula_H43 and formula_H39 as Excel formulas beginning with '='.")
+                    if generated and node is nodes[-1] and family == "stock-data-visualization":
+                        asset_check = (
+                            "from pathlib import Path; import filecmp, json; "
+                            "src=Path('/root/data'); dst=Path('/root/output/data'); "
+                            "print(json.dumps([str(p.relative_to(src)) for p in src.rglob('*') "
+                            "if p.is_file() and (not (dst/p.relative_to(src)).is_file() "
+                            "or not filecmp.cmp(p, dst/p.relative_to(src), shallow=False))]))"
+                        )
+                        check = docker("exec", name, "python3", "-c", asset_check,
+                                       capture_output=True, check=True)
+                        missing = json.loads(check.stdout)
+                        if missing and attempt < attempts:
+                            raise ValueError(
+                                f"Copy all original input assets byte-for-byte, preserving folders. "
+                                f"Missing or changed output/data files include {missing[:5]}."
+                            )
                     if stage == "verify" or (generated and node is nodes[-1]):
                         artifact = folder / result_file
                         artifact.parent.mkdir(exist_ok=True)

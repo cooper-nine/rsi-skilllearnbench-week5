@@ -1,0 +1,13 @@
+[
+  {
+    "family": "stock-data-visualization",
+    "instance": 2,
+    "baseline_passed": false,
+    "baseline_run": "20261118-141811-3aa771",
+    "treatment_run": "stock-data-visualization-2",
+    "treatment_origin": "platform",
+    "platform_run_id": "4e16f155-821d-46ea-8796-5d5f98d53f5c",
+    "treatment_passed": false,
+    "status": "valid"
+  }
+]

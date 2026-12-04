@@ -1,0 +1,472 @@
+{
+  "stocks": [
+    {
+      "ticker": "0",
+      "sector": "AMZN",
+      "full_name": "Information Technology",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "1",
+      "sector": "MSFT",
+      "full_name": "Information Technology",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "2",
+      "sector": "AAPL",
+      "full_name": "Information Technology",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "3",
+      "sector": "INTC",
+      "full_name": "Information Technology",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "4",
+      "sector": "NFLX",
+      "full_name": "Information Technology",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "5",
+      "sector": "CSCO",
+      "full_name": "Information Technology",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "6",
+      "sector": "AMD",
+      "full_name": "Information Technology",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "7",
+      "sector": "FB",
+      "full_name": "Information Technology",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "8",
+      "sector": "NVDA",
+      "full_name": "Information Technology",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "9",
+      "sector": "TSM",
+      "full_name": "Information Technology",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "10",
+      "sector": "BA",
+      "full_name": "Industry",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "11",
+      "sector": "TSLA",
+      "full_name": "Industry",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "12",
+      "sector": "CSL",
+      "full_name": "Industry",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "13",
+      "sector": "FDX",
+      "full_name": "Industry",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "14",
+      "sector": "GE",
+      "full_name": "Industry",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "15",
+      "sector": "HON",
+      "full_name": "Industry",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "16",
+      "sector": "MMM",
+      "full_name": "Industry",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "17",
+      "sector": "NLSN",
+      "full_name": "Industry",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "18",
+      "sector": "RHI",
+      "full_name": "Industry",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "19",
+      "sector": "UPS",
+      "full_name": "Industry",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "20",
+      "sector": "MPC",
+      "full_name": "Energy",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "21",
+      "sector": "CLR",
+      "full_name": "Energy",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "22",
+      "sector": "HFC",
+      "full_name": "Energy",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "23",
+      "sector": "MRO",
+      "full_name": "Energy",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "24",
+      "sector": "PXD",
+      "full_name": "Energy",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "25",
+      "sector": "TRGP",
+      "full_name": "Energy",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "26",
+      "sector": "DVN",
+      "full_name": "Energy",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "27",
+      "sector": "NEE",
+      "full_name": "Energy",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "28",
+      "sector": "EOG",
+      "full_name": "Energy",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "29",
+      "sector": "XOM",
+      "full_name": "Energy",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "30",
+      "sector": "JPM",
+      "full_name": "Financial",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "31",
+      "sector": "V",
+      "full_name": "Financial",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "32",
+      "sector": "MA",
+      "full_name": "Financial",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "33",
+      "sector": "C",
+      "full_name": "Financial",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "34",
+      "sector": "BAC",
+      "full_name": "Financial",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "35",
+      "sector": "WFC",
+      "full_name": "Financial",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "36",
+      "sector": "SCHW",
+      "full_name": "Financial",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "37",
+      "sector": "MET",
+      "full_name": "Financial",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "38",
+      "sector": "BLK",
+      "full_name": "Financial",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "39",
+      "sector": "RY",
+      "full_name": "Financial",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "40",
+      "sector": "SPY",
+      "full_name": "ETF",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "41",
+      "sector": "VOO",
+      "full_name": "ETF",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "THE FUND EMPLOYS AN INDEXING INVESTMENT APPROACH DESIGNED TO TRACK THE PERFORMANCE OF THE STANDARD & POOR&#39;S 500 INDEX, A WIDELY RECOGNIZED BENCHMARK OF U.S. STOCK MARKET PERFORMANCE THAT IS DOMINATED BY THE STOCKS OF LARGE U.S. COMPANIES. THE ADVISOR ATTEMPTS TO REPLICATE THE TARGET INDEX BY INVESTING ALL, OR SUBSTANTIALLY ALL, OF ITS ASSETS IN THE STOCKS THAT MAKE UP THE INDEX, HOLDING EACH STOCK IN APPROXIMATELY THE SAME PROPORTION AS ITS WEIGHTING IN THE INDEX.\"",
+      "sector": "",
+      "full_name": "",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "42",
+      "sector": "QQQ",
+      "full_name": "ETF",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "TO MAINTAIN THE CORRESPONDENCE BETWEEN THE COMPOSITION AND WEIGHTS OF THE SECURITIES IN THE TRUST (THE \"\"SECURITIES\"\") AND THE STOCKS IN THE NASDAQ-100 INDEX\u00c2\u00ae, THE ADVISER ADJUSTS THE SECURITIES FROM TIME TO TIME TO CONFORM TO PERIODIC CHANGES IN THE IDENTITY AND/OR RELATIVE WEIGHTS OF INDEX SECURITIES. THE COMPOSITION AND WEIGHTING OF THE SECURITIES PORTION OF A PORTFOLIO DEPOSIT ARE ALSO ADJUSTED TO CONFORM TO CHANGES IN THE INDEX.\"",
+      "sector": "",
+      "full_name": "",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "43",
+      "sector": "GLD",
+      "full_name": "ETF",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "THE TRUST HOLDS GOLD BARS AND FROM TIME TO TIME, ISSUES BASKETS IN EXCHANGE FOR DEPOSITS OF GOLD AND DISTRIBUTES GOLD IN CONNECTION WITH REDEMPTIONS OF BASKETS. THE INVESTMENT OBJECTIVE OF THE TRUST IS FOR THE SHARES TO REFLECT THE PERFORMANCE OF THE PRICE OF GOLD BULLION, LESS THE TRUST\u00c2\u0080\u0099S EXPENSES. THE SPONSOR BELIEVES THAT, FOR MANY INVESTORS, THE SHARES REPRESENT A COST-EFFECTIVE INVESTMENT IN GOLD.\"",
+      "sector": "",
+      "full_name": "",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "44",
+      "sector": "XLF",
+      "full_name": "ETF",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "THE FUND GENERALLY INVESTS SUBSTANTIALLY ALL, BUT AT LEAST 95%, OF ITS TOTAL ASSETS IN THE SECURITIES COMPRISING THE INDEX. THE INDEX INCLUDES SECURITIES OF COMPANIES FROM THE FOLLOWING INDUSTRIES: DIVERSIFIED FINANCIAL SERVICES; INSURANCE; BANKS; CAPITAL MARKETS; MORTGAGE REAL ESTATE INVESTMENT TRUSTS (\"\"REITS\"\"); CONSUMER FINANCE; AND THRIFTS AND MORTGAGE FINANCE. THE FUND IS NON-DIVERSIFIED.\"",
+      "sector": "",
+      "full_name": "",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "45",
+      "sector": "VWO",
+      "full_name": "ETF",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "THE FUND EMPLOYS AN INDEXING INVESTMENT APPROACH DESIGNED TO TRACK THE PERFORMANCE OF THE FTSE EMERGING MARKETS ALL CAP CHINA A INCLUSION INDEX. IT INVESTS BY SAMPLING THE INDEX, MEANING THAT IT HOLDS A BROADLY DIVERSIFIED COLLECTION OF SECURITIES THAT, IN THE AGGREGATE, APPROXIMATES THE INDEX IN TERMS OF KEY CHARACTERISTICS.\"",
+      "sector": "",
+      "full_name": "",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "46",
+      "sector": "XLU",
+      "full_name": "ETF",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "IN SEEKING TO TRACK THE PERFORMANCE OF THE INDEX, THE FUND EMPLOYS A REPLICATION STRATEGY. IT GENERALLY INVESTS SUBSTANTIALLY ALL, BUT AT LEAST 95%, OF ITS TOTAL ASSETS IN THE SECURITIES COMPRISING THE INDEX. THE INDEX INCLUDES SECURITIES OF COMPANIES FROM THE FOLLOWING INDUSTRIES: ELECTRIC UTILITIES; WATER UTILITIES; MULTI-UTILITIES; INDEPENDENT POWER AND RENEWABLE ELECTRICITY PRODUCERS; AND GAS UTILITIES. THE FUND IS NON-DIVERSIFIED.\"",
+      "sector": "",
+      "full_name": "",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "47",
+      "sector": "XLV",
+      "full_name": "ETF",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "IN SEEKING TO TRACK THE PERFORMANCE OF THE INDEX, THE FUND EMPLOYS A REPLICATION STRATEGY. IT GENERALLY INVESTS SUBSTANTIALLY ALL, BUT AT LEAST 95%, OF ITS TOTAL ASSETS IN THE SECURITIES COMPRISING THE INDEX. THE INDEX INCLUDES COMPANIES FROM THE FOLLOWING INDUSTRIES: PHARMACEUTICALS; HEALTH CARE EQUIPMENT & SUPPLIES; HEALTH CARE PROVIDERS & SERVICES; BIOTECHNOLOGY; LIFE SCIENCES TOOLS & SERVICES; AND HEALTH CARE TECHNOLOGY. THE FUND IS NON-DIVERSIFIED.\"",
+      "sector": "",
+      "full_name": "",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "48",
+      "sector": "VEA",
+      "full_name": "ETF",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "THE FUND EMPLOYS AN INDEXING INVESTMENT APPROACH DESIGNED TO TRACK THE PERFORMANCE OF THE FTSE DEVELOPED ALL CAP EX US INDEX, A MARKET-CAPITALIZATION-WEIGHTED INDEX THAT IS MADE UP OF APPROXIMATELY 3865 COMMON STOCKS OF LARGE-, MID-, AND SMALL-CAP COMPANIES LOCATED IN CANADA AND THE MAJOR MARKETS OF EUROPE AND THE PACIFIC REGION. THE ADVISER ATTEMPTS TO REPLICATE THE TARGET INDEX BY INVESTING ALL, OR SUBSTANTIALLY ALL, OF ITS ASSETS IN THE STOCKS THAT MAKE UP THE INDEX, HOLDING EACH STOCK IN APPROXIMATELY THE SAME PROPORTION AS ITS WEIGHTING IN THE INDEX.\"",
+      "sector": "",
+      "full_name": "",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "49",
+      "sector": "VTV",
+      "full_name": "ETF",
+      "marketCap": null,
+      "is_etf": true
+    },
+    {
+      "ticker": "THE FUND EMPLOYS AN INDEXING INVESTMENT APPROACH DESIGNED TO TRACK THE PERFORMANCE OF THE CRSP US LARGE CAP VALUE INDEX, A BROADLY DIVERSIFIED INDEX PREDOMINANTLY MADE UP OF VALUE STOCKS OF LARGE U.S. COMPANIES. THE ADVISOR ATTEMPTS TO REPLICATE THE TARGET INDEX BY INVESTING ALL, OR SUBSTANTIALLY ALL, OF ITS ASSETS IN THE STOCKS THAT MAKE UP THE INDEX, HOLDING EACH STOCK IN APPROXIMATELY THE SAME PROPORTION AS ITS WEIGHTING IN THE INDEX.\"",
+      "sector": "",
+      "full_name": "",
+      "marketCap": null,
+      "is_etf": true
+    }
+  ],
+  "history_files": [
+    "AAPL.csv",
+    "AMD.csv",
+    "AMZN.csv",
+    "BA.csv",
+    "BAC.csv",
+    "BLK.csv",
+    "C.csv",
+    "CLR.csv",
+    "CSCO.csv",
+    "CSL.csv",
+    "DVN.csv",
+    "EOG.csv",
+    "FB.csv",
+    "FDX.csv",
+    "GE.csv",
+    "HFC.csv",
+    "HON.csv",
+    "INTC.csv",
+    "JPM.csv",
+    "MA.csv",
+    "MET.csv",
+    "MMM.csv",
+    "MPC.csv",
+    "MRO.csv",
+    "MSFT.csv",
+    "NEE.csv",
+    "NFLX.csv",
+    "NLSN.csv",
+    "NVDA.csv",
+    "PXD.csv",
+    "RHI.csv",
+    "RY.csv",
+    "SCHW.csv",
+    "TRGP.csv",
+    "TSLA.csv",
+    "TSM.csv",
+    "UPS.csv",
+    "V.csv",
+    "WFC.csv",
+    "XOM.csv",
+    "gld.csv",
+    "qqq.csv",
+    "spy.csv",
+    "vea.csv",
+    "voo.csv",
+    "vtv.csv",
+    "vwo.csv",
+    "xlf.csv",
+    "xlu.csv",
+    "xlv.csv"
+  ],
+  "total_stocks": 59,
+  "total_etfs": 59,
+  "history_dir": "history"
+}

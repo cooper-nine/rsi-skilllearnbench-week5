@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left: Bubble Chart -->
+        <div id="visualization-container">
+            <svg id="chart-svg"></svg>
+            <div id="legend-container"></div>
+        </div>
+        
+        <!-- Right: Data Table -->
+        <div id="table-container">
+            <table id="stock-table">
+                <thead>
+                    <tr>
+                        <th>Ticker</th>
+                        <th>Full Name</th>
+                        <th>Sector</th>
+                        <th>Market Cap</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip"></div>
+
+    <!-- Scripts -->
+    <script src="js/d3.v6.min.js"></script>
+    <script src="js/visualization.js"></script>
+    <script>
+        // Initialize visualization when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            initVisualization('data/stock-descriptions.tsv', 'data');
+        });
+    </script>
+</body>
+</html>
