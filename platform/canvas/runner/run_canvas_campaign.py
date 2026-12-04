@@ -187,16 +187,33 @@ def run_llm_pilot(directory, request):
             "The input ZIPs are extracted under /root/2025-q2 and /root/2025-q3. "
             "COVERPAGE.tsv and INFOTABLE.tsv are directly inside each directory. "
             "Reference Skill scripts are installed in /root/scripts. "
-            "Read their actual interfaces or query the original TSVs directly."
+            "Read their actual interfaces or query the original TSVs directly. "
+            "Find filings case-insensitively in COVERPAGE.tsv and intersect accessions "
+            "with the same quarter's INFOTABLE.tsv. Exclude explicit amendments but allow "
+            "blank amendment flags. Use both quarter and accession to track the selected fund. "
+            "Verify every required accession exists before completing a lookup node. "
+            "For holder rankings, aggregate by accession in INFOTABLE and join names from COVERPAGE. "
+            "Consult one_fund_analysis.py for stock share classes; do not infer types from ticker names."
         )
     if family == "weighted-gdp-calculation":
         layout["format_notes"] = (
             "Use the populated cells in the original workbook. Inspect the actual row containing "
-            "numeric year headers and the actual series-code column on each sheet. Restrict each "
+            "numeric year headers and the actual series-code column on each sheet. "
+            "The original Task workbook uses year headers in row 9, and Data uses H4:M4 "
+            "for numeric years and column B for series codes. Data rows 21:26 are exports, "
+            "28:33 imports, and 35:40 GDP when required by the task. Restrict each "
             "lookup to the correct indicator block, with matching index and match ranges. "
             "Keep formulas in existing Task cells and preserve formatting. Use interoperable Excel "
             "functions such as INDEX, MATCH, PERCENTILE and SUMPRODUCT. Use the requested result "
-            "units without rounding intermediate values. If possible, test recalculation in the container."
+            "units without rounding intermediate values. Fill each year independently. "
+            "For the trade balance coefficient only, split the weighted numerator into an export "
+            "SUMPRODUCT plus an import SUMPRODUCT and the denominator into SUM(exports) plus "
+            "SUM(imports), avoiding a range-addition array argument to SUMPRODUCT. "
+            "Keep original cell styles; there is no need to import or assign NumberFormat. "
+            "Do not call recalc.py or a python alias. Use shutil.which to check for ssconvert, "
+            "and run it only for a temporary CSV, never replacing the original workbook. "
+            "Keep the Task column and row coordinates when exporting a temporary CSV. "
+            "If possible, test recalculation using ssconvert in the container."
         )
     if family == "stock-data-visualization":
         stock_directory = dataset / "environment" / "data"
@@ -214,6 +231,9 @@ def run_llm_pilot(directory, request):
             "use the matching d3.json, d3.tsv or d3.csv loader. "
             "For the legend, use one visible div containing all source sector labels. Avoid "
             "empty duplicate legends or separate legend containers for individual sectors. "
+            "Use one tooltip element with class tooltip. Bind hover handlers to the actual circles, "
+            "set pointer-events:none on ticker text and the tooltip, and explicitly hide the tooltip "
+            "on mouseout and ETF hover. It must show ticker, full company name and sector for other stocks. "
             "The local D3 v6.7.0 library is provided at /tmp/d3.v6.min.js."
         )
     if family == "earthquake-plate-calculation":
@@ -458,6 +478,7 @@ def solve_staged(directory, case, graph, server, key):
             accepted = False
             for attempt in range(1, attempts + 1):
                 usage = None
+                failed_source = None
                 try:
                     contract = (f"Input: {node['input']}\nOutput: {node['output']}\n{node['guidance']}"
                                 if generated else stage_contracts[stage])
@@ -498,7 +519,9 @@ def solve_staged(directory, case, graph, server, key):
                             "Open an artifact only through the real path field in the prior checkpoint. "
                             "Persist every intermediate result requested by this node, and put each "
                             "artifact path under a descriptive key in your stdout JSON. "
-                            "Reopen original files if needed. Implement only this node."
+                            "Reopen original files if needed. Implement only this node. "
+                            "Write compact executable code with no reasoning, planning comments, examples, "
+                            "or repeated code. Include the actual entry point and the final JSON print."
                             + (" The local D3 library is at /tmp/d3.v6.min.js."
                                if family == "stock-data-visualization" else "")
                         )
@@ -534,7 +557,9 @@ def solve_staged(directory, case, graph, server, key):
                                     "coordinate types before saving the formulas. Avoid rounding any "
                                     "intermediate values beyond what the original task requests."
                                 )
-                    if family == "stock-data-visualization" and stage == "interact":
+                    if family == "stock-data-visualization" and (
+                        stage == "interact" or (generated and node is nodes[-1])
+                    ):
                         for path in ("index.html", "js/visualization.js", "css/style.css"):
                             artifact = docker("exec", name, "cat", f"/root/output/{path}", capture_output=True)
                             if artifact.returncode == 0:
@@ -606,6 +631,8 @@ def solve_staged(directory, case, graph, server, key):
                             task_context += (
                                 "\nCompose the existing HTML, JS, CSS and data assets from the checkpoints. "
                                 "Inspect which files already exist and only create or patch missing integration. "
+                                "Check that JS data URLs refer to real output files and that any HTML initializer is defined. "
+                                "If JS already initializes itself, do not add a second initializer. "
                                 "Do not regenerate the complete visualization in this node. "
                                 "Keep Python below 100 lines, avoid f-strings around JS or CSS, "
                                 "and check the output files actually exist before reporting success."
@@ -628,8 +655,15 @@ def solve_staged(directory, case, graph, server, key):
                     response, usage = api(server, key, rule, task_context,
                                           model_checkpoint, sources, {"container_paths": "/root"},
                                           python_source=True)
+                    if generated and usage.get("completion_tokens", 0) >= 4096:
+                        raise ValueError(
+                            "The code was truncated by the token limit. Emit a much shorter complete "
+                            "script with no reasoning comments, including the entry point and JSON output."
+                        )
                     if not isinstance(response.get("python"), str):
                         raise ValueError(f"Expected runnable key python; received keys: {list(response)}")
+                    if generated:
+                        failed_source = response["python"][:16000]
                     code = folder / f"{stage}-{attempt}.py"
                     code.write_text(response["python"], encoding="utf8")
                     compile(response["python"], str(code), "exec")
@@ -695,6 +729,12 @@ def solve_staged(directory, case, graph, server, key):
                 except (OSError, ValueError, KeyError, SyntaxError, subprocess.SubprocessError) as exc:
                     feedback = {"retry_feedback": str(exc)}
                     checkpoints.append(dict(stage=stage, attempt=attempt, token_usage=usage, **feedback))
+                    if failed_source is not None:
+                        feedback["previous_failed_source"] = failed_source
+                        feedback["retry_instruction"] = (
+                            "Correct the reported error in the previous source. Return a complete "
+                            "runnable script for the same contract, with all imports and the output print."
+                        )
             if not accepted:
                 raise ValueError(f"Node {stage} did not finish: {feedback['retry_feedback']}")
         outcome.update(official((family, instance), folder, folder, directory.name + "-verify"))

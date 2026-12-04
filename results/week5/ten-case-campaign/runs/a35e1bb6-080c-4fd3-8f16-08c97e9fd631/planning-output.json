@@ -1,0 +1,54 @@
+{
+  "response": {
+    "stages": [
+      {
+        "id": "extract-source-data",
+        "skill": "xlsx",
+        "input": "/root/gdp.xlsx",
+        "output": "checkpoint-extracted-data.json",
+        "guidance": "Load the 'Data' sheet from gdp.xlsx. Extract the series codes from column B and the numeric year headers from row 4 (H4:M4). Isolate the data blocks for Exports (rows 21-26) and Imports (rows 28-33) corresponding to the GCC countries. Verify the alignment of series codes and years to ensure accurate lookup matching for the next stage."
+      },
+      {
+        "id": "populate-lookup-ranges",
+        "skill": "xlsx",
+        "input": [
+          "/root/gdp.xlsx",
+          "checkpoint-extracted-data.json"
+        ],
+        "output": "checkpoint-populated-lookups.json",
+        "guidance": "Modify the 'Task' sheet in gdp.xlsx. Insert INDEX & MATCH formulas into the yellow cell ranges H12:M17 and H19:M24. Configure each formula to dynamically retrieve values from the 'Data' sheet by matching the specific Series Code (column D criteria) and the Year (row 10 criteria). Ensure formulas reference the correct absolute and relative cells to populate all six countries across all years without hardcoding values."
+      },
+      {
+        "id": "calculate-coefficients-and-stats",
+        "skill": "xlsx",
+        "input": [
+          "/root/gdp.xlsx",
+          "checkpoint-populated-lookups.json"
+        ],
+        "output": "checkpoint-coefficients-stats.json",
+        "guidance": "In the 'Task' sheet, calculate the Trade Balance Coefficient for each country and year in range H28:M33 using the formula: ((Exports - Imports) / (Exports + Imports)) * 100. Format results to one decimal place. Below this table, compute the Min, Max, Median, Simple Mean, 25th Percentile, and 75th Percentile for the coefficients using standard Excel statistical functions (MIN, MAX, MEDIAN, AVERAGE, PERCENTILE.INC)."
+      },
+      {
+        "id": "compute-weighted-mean",
+        "skill": "xlsx",
+        "input": [
+          "/root/gdp.xlsx",
+          "checkpoint-coefficients-stats.json"
+        ],
+        "output": "checkpoint-final-result.json",
+        "guidance": "Calculate the weighted mean of the Trade Balance Coefficients for the GCC in the designated cell using SUMPRODUCT. Construct the numerator as the sum of (Coefficient * Total Trade Volume) by splitting the calculation into export and import components if necessary to avoid array errors, and the denominator as the sum of Total Trade Volumes (Exports + Imports). Ensure the final result is multiplied by 100 and rounded to one decimal place. Save the file preserving all original formatting, colors, and fonts."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3881,
+    "completion_tokens": 647,
+    "total_tokens": 4528,
+    "completion_tokens_details": {
+      "text_tokens": 647
+    },
+    "prompt_tokens_details": {
+      "text_tokens": 3881
+    }
+  }
+}

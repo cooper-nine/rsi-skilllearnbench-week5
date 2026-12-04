@@ -8,7 +8,7 @@
 | stock-data-visualization-1 | 执行中断 | [40755d54-77ec-4e9e-92aa-7979d3fa29aa](runs/40755d54-77ec-4e9e-92aa-7979d3fa29aa/) |
 | stock-data-visualization-2 | 未通过（11/15） | [4e16f155-821d-46ea-8796-5d5f98d53f5c](runs/4e16f155-821d-46ea-8796-5d5f98d53f5c/) |
 | stock-data-visualization-3 | 未通过（7/15） | [71172ced-a594-43b6-80a7-edac738a72a0](runs/71172ced-a594-43b6-80a7-edac738a72a0/) |
-| stock-data-visualization-4 | 规划中断 | [b870d5cf-7921-4a1f-b9d7-80bfdf2327b1](runs/b870d5cf-7921-4a1f-b9d7-80bfdf2327b1/) |
+| stock-data-visualization-4 | 未通过（15/16） | [63cbbe72-fd5e-4e1d-ac64-1683dc3d1bc8](runs/63cbbe72-fd5e-4e1d-ac64-1683dc3d1bc8/) |
 | weighted-gdp-calculation-1 | 未通过（15/27） | [1979e9ca-9a51-45e4-8bb6-5742f01411fc](runs/1979e9ca-9a51-45e4-8bb6-5742f01411fc/) |
 | weighted-gdp-calculation-4 | 未通过（14/27） | [51fdc13b-99a9-4914-b8d6-0f25647dabe6](runs/51fdc13b-99a9-4914-b8d6-0f25647dabe6/) |
 | weighted-gdp-calculation-5 | 未通过（12/25） | [c3c80dee-ad80-48a9-880b-54d4589437dd](runs/c3c80dee-ad80-48a9-880b-54d4589437dd/) |
