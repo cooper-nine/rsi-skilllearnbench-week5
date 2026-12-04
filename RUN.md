@@ -92,3 +92,5 @@ python .\rsi-skilllearnbench-week4\prepare.py --workspace .\upstream-sparse --in
     python run-llm-cases.py <已准备的基准工作区> --origin http://127.0.0.1:3013
 
 该命令按 qwen/cases.json 提交十题。可重复传入 --target 参数只复跑指定题目。批次清单位于基准工作区的 output/qwen_rsi_flow 目录。十题全部收到官方通过才返回退出码 0。
+
+股票题可用 --target 指定一道题，并通过 --seed-run 指定同题已有的自主编排运行。模型根据已有网页产物生成局部修复编排，各节点仍调用千问。判分继续使用原版 Docker verifier，运行记录通过 source_run 关联修复前的产物。

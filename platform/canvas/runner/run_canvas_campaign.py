@@ -3,10 +3,12 @@ import json
 import hashlib
 import os
 from pathlib import Path
+from shutil import which
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import sys
 import urllib.request
+from uuid import UUID
 
 from budget_proxy import start
 from network_build import preload_verifier_uv
@@ -175,6 +177,20 @@ def run_llm_pilot(directory, request):
     if case is None:
         raise ValueError(f"Unsupported LLM target: {target}")
     family = case["family"]
+    seed_run = request.get("seed_run")
+    seed_site = None
+    if seed_run is not None:
+        if family != "stock-data-visualization":
+            raise ValueError("Artifact refinement is implemented for stock visualization")
+        seed_run = str(UUID(seed_run))
+        seed_directory = OUTPUT / "platform" / seed_run
+        seed_trace = read(seed_directory / target / "run.json")
+        seed_graph = read(seed_directory / f"{target}.json")
+        if seed_graph.get("origin") != "llm" or seed_trace.get("platform_run_id") != seed_run:
+            raise ValueError("Refinement requires an artifact from a recorded LLM plan")
+        seed_site = seed_directory / target / "artifacts/output"
+        if not (seed_site / "index.html").is_file():
+            raise ValueError("No runnable HTML found in the source artifact")
     dataset = ROOT / "tasks" / family / target
     source = {path.parent.name: path.read_text(encoding="utf8")
               for path in sorted((ROOT / "skills/human_authored" / family).glob("*/SKILL.md"))}
@@ -193,7 +209,12 @@ def run_llm_pilot(directory, request):
             "blank amendment flags. Use both quarter and accession to track the selected fund. "
             "Verify every required accession exists before completing a lookup node. "
             "For holder rankings, aggregate by accession in INFOTABLE and join names from COVERPAGE. "
-            "Consult one_fund_analysis.py for stock share classes; do not infer types from ticker names."
+            "For stock-only metrics, import title_class_of_stocks from "
+            "/root/scripts/one_fund_analysis.py and use exact membership of lowercase TITLEOFCLASS. "
+            "Do not replace that list with a regex, broad share-class heuristic, or distinct count. "
+            "Compute total AUM from all holdings when asked for total AUM. "
+            "Aggregate holdings by CUSIP per quarter before taking changes, treating a missing "
+            "quarter as zero. For holder ranking of a known CUSIP, use all matching raw holdings."
         )
     if family == "weighted-gdp-calculation":
         layout["format_notes"] = (
@@ -213,7 +234,12 @@ def run_llm_pilot(directory, request):
             "Do not call recalc.py or a python alias. Use shutil.which to check for ssconvert, "
             "and run it only for a temporary CSV, never replacing the original workbook. "
             "Keep the Task column and row coordinates when exporting a temporary CSV. "
-            "If possible, test recalculation using ssconvert in the container."
+            "Spreadsheet CSV export trims empty leading rows and columns. If Task!A1 is empty, "
+            "put a single whitespace character there to preserve the coordinate origin, "
+            "leaving its original style and every existing value intact. "
+            "Recalculation is handled by the official test. Treat any local recalculation as "
+            "optional. ssconvert writes a CSV file and does not emit JSON on stdout. "
+            "Always write the XLSX and emit a JSON checkpoint for the actual asset."
         )
     if family == "stock-data-visualization":
         stock_directory = dataset / "environment" / "data"
@@ -270,6 +296,27 @@ def run_llm_pilot(directory, request):
         + ". Every output must be one unique string naming a checkpoint, even if it contains "
         "multiple artifacts. Describe those artifacts inside guidance as text."
     )
+    if seed_site is not None:
+        layout["source_run"] = seed_run
+        layout["current_web_files"] = {
+            name: (seed_site / name).read_text(encoding="utf8")[:12000]
+            for name in ("index.html", "js/visualization.js", "css/style.css")
+            if (seed_site / name).is_file()
+        }
+        rule += (
+            " This request is a local repair, not fresh generation. The chart, table, "
+            "legend, data and asset setup already exist. Do not plan those stages again."
+        )
+        task = (
+            "Refine tooltip behavior only in the existing model-generated site. Preserve the "
+            "chart, table, legend and original data. Inspect the current hover handlers, "
+            "ticker-label pointer events and tooltip visibility. Plan small file edits "
+            "and a local artifact check. Use literal exact-line replacements or tiny CSS edits. "
+            "Avoid regex that tries to match whole JavaScript functions because template strings "
+            "contain braces. Keep ticker labels from intercepting circle hover, and make the "
+            "tooltip selectable as .tooltip while preserving its existing ID and styles. "
+            "The original task follows for reference:\n" + task
+        )
     write(directory / "planning-input.json", {"rule": rule, "task": task,
                                               "sources": source, "files": layout})
     with campaign_lock():
@@ -284,6 +331,8 @@ def run_llm_pilot(directory, request):
                 raise
             graph = directory / f"{target}.json"
             spec["input_layout"] = layout
+            if seed_site is not None:
+                spec["seed_run"] = seed_run
             write(graph, spec)
             record = solve_staged(directory, case, graph, server, key)
             write(directory / "results.json", [record])
@@ -385,7 +434,7 @@ def solve_staged(directory, case, graph, server, key):
     attempts = 1 + spec["retry"]["limitPerNode"]
     name = f"week4-canvas-{directory.name[:8]}-solve-{KEYS[family]}-{instance}"
     checkpoints = []
-    outcome = {}
+    outcome = {"source_run": spec["seed_run"]} if "seed_run" in spec else {}
     stage_contracts = {
         "prepare": "Inventory the three GeoJSON inputs and actual feature property keys. Use standard Python json and pathlib only. Read one feature from each file and report file name, geometry type and property keys. Do not filter events, construct geospatial frames, or calculate distances.",
         "filter": "Read original files and determine the plate with the most events and its highest magnitude event. Point coordinate arrays include depth, so read the first two coordinates for longitude and latitude. Load plate polygons with geopandas.read_file or shapely.geometry.shape and an explicit geometry column. Return the actual selected plate code, event properties and coordinates. Do not measure yet.",
@@ -412,6 +461,10 @@ def solve_staged(directory, case, graph, server, key):
     docker("run", "-d", "--name", name, baseline_image(family, instance),
            "sleep", 1200, check=True, stdout=subprocess.DEVNULL)
     try:
+        if "seed_run" in spec:
+            source_site = OUTPUT / "platform" / spec["seed_run"] / task / "artifacts/output"
+            docker("exec", name, "mkdir", "-p", "/root/output", check=True)
+            docker("cp", f"{source_site}/.", f"{name}:/root/output", check=True)
         if family == "financial-analysis" and generated:
             docker("exec", name, "mkdir", "-p", "/root/scripts", check=True)
             skill_root = ROOT / "skills/human_authored" / family
@@ -496,7 +549,13 @@ def solve_staged(directory, case, graph, server, key):
                     checkpoint = completed if generated else previous
                     model_checkpoint = checkpoint
                     if generated:
-                        sources["original_input_schema"] = spec["input_layout"]
+                        sources["original_input_schema"] = dict(spec["input_layout"])
+                        sources["original_input_schema"].pop("current_web_files", None)
+                        if "seed_run" in spec:
+                            direction += (
+                                " Refine the existing site under /root/output. Preserve functional "
+                                "assets. Apply only the narrow changes required by this node."
+                            )
                         if prior_node_source is not None:
                             sources["previous_node_source"] = prior_node_source
                         model_checkpoint = {}
@@ -562,7 +621,7 @@ def solve_staged(directory, case, graph, server, key):
                                     "intermediate values beyond what the original task requests."
                                 )
                     if family == "stock-data-visualization" and (
-                        stage == "interact" or (generated and node is nodes[-1])
+                        stage == "interact" or "seed_run" in spec or (generated and node is nodes[-1])
                     ):
                         for path in ("index.html", "js/visualization.js", "css/style.css"):
                             artifact = docker("exec", name, "cat", f"/root/output/{path}", capture_output=True)
@@ -675,9 +734,32 @@ def solve_staged(directory, case, graph, server, key):
                     write(state, checkpoint)
                     docker("cp", state, f"{name}:/tmp/checkpoint.json", check=True)
                     docker("cp", code, f"{name}:/tmp/current-stage.py", check=True)
+                    check_js = generated and family == "stock-data-visualization" and (
+                        node is nodes[-1] or "seed_run" in spec
+                    ) and which("node")
+                    js_path = "/root/output/js/visualization.js"
+                    prior_js = None
+                    if check_js:
+                        snapshot = docker("exec", name, "cat", js_path, capture_output=True)
+                        if snapshot.returncode == 0:
+                            prior_js = snapshot.stdout
                     run_result = docker("exec", name, "python3", "/tmp/current-stage.py", capture_output=True)
                     if run_result.returncode:
                         raise ValueError(run_result.stderr.decode(errors="replace")[:1600])
+                    if check_js:
+                        rendered = docker("exec", name, "cat", js_path, capture_output=True)
+                        if rendered.returncode == 0:
+                            syntax = subprocess.run(
+                                [check_js, "--check", "-"], input=rendered.stdout,
+                                capture_output=True, timeout=20,
+                            )
+                            if syntax.returncode:
+                                if prior_js is not None:
+                                    docker("exec", "-i", name, "python3", "-c",
+                                           f"import sys; open({js_path!r}, 'wb').write(sys.stdin.buffer.read())",
+                                           input=prior_js, check=True)
+                                detail = syntax.stderr.decode(errors="replace")
+                                raise ValueError("Invalid generated JavaScript syntax: " + detail[-1000:])
                     try:
                         result = json.loads(run_result.stdout)
                     except ValueError as exc:

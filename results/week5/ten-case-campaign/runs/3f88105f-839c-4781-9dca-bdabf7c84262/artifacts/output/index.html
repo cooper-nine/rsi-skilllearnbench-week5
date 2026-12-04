@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/d3.v6.min.js"></script>
+</head>
+<body>
+    <h1>Market Cap Bubble Chart & Data Table</h1>
+    
+    <div class="container">
+        <div class="chart-container">
+            <svg id="bubble-chart"></svg>
+            <div id="legend"></div>
+            <div id="tooltip"></div>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticker</th>
+                        <th>Company Name</th>
+                        <th>Sector</th>
+                        <th>Market Cap</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr id="row-AMZN" class="table-row" onclick="handleTableClick('AMZN')">
+            <td>AMZN</td>
+            <td></td>
+            <td>Information Technology</td>
+            <td>1.64T</td>
+        </tr>
+        
+
+        <tr id="row-MSFT" class="table-row" onclick="handleTableClick('MSFT')">
+            <td>MSFT</td>
+            <td></td>
+            <td>Information Technology</td>
+            <td>2.25T</td>
+        </tr>
+        
+
+        <tr id="row-AAPL" class="table-row" onclick="handleTableClick('AAPL')">
+            <td>AAPL</td>
+            <td></td>
+            <td>Information Technology</td>
+            <td>2.68T</td>
+        </tr>
+        
+
+        <tr id="row-INTC" class="table-row" onclick="handleTableClick('INTC')">
+            <td>INTC</td>
+            <td></td>
+            <td>Information Technology</td>
+            <td>193.22B</td>
+        </tr>
+        
+
+        <tr id="row-NFLX" class="table-row" onclick="handleTableClick('NFLX')">
+            <td>NFLX</td>
+            <td></td>
+            <td>Information Technology</td>
+            <td>168.97B</td>
+        </tr>
+        
+
+        <tr id="row-CSCO" class="table-row" onclick="handleTableClick('CSCO')">
+            <td>CSCO</td>
+            <td></td>
+            <td>Information Technology</td>
+            <td>232.51B</td>
+        </tr>
+        
+
+        <tr id="row-AMD" class="table-row" onclick="handleTableClick('AMD')">
+            <td>AMD</td>
+            <td></td>
+            <td>Information Technology</td>
+            <td>184.64B</td>
+        </tr>
+        
+
+        <tr id="row-FB" class="table-row" onclick="handleTableClick('FB')">
+            <td>FB</td>
+            <td></td>
+            <td>Information Technology</td>
+            <td>589.27B</td>
+        </tr>
+        
+
+        <tr id="row-NVDA" class="table-row" onclick="handleTableClick('NVDA')">
+            <td>NVDA</td>
+            <td></td>
+            <td>Information Technology</td>
+            <td>659.21B</td>
+        </tr>
+        
+
+        <tr id="row-TSM" class="table-row" onclick="handleTableClick('TSM')">
+            <td>TSM</td>
+            <td></td>
+            <td>Information Technology</td>
+            <td>553.43B</td>
+        </tr>
+        
+
+        <tr id="row-BA" class="table-row" onclick="handleTableClick('BA')">
+            <td>BA</td>
+            <td></td>
+            <td>Industry</td>
+            <td>113.84B</td>
+        </tr>
+        
+
+        <tr id="row-TSLA" class="table-row" onclick="handleTableClick('TSLA')">
+            <td>TSLA</td>
+            <td></td>
+            <td>Industry</td>
+            <td>935.73B</td>
+        </tr>
+        
+
+        <tr id="row-CSL" class="table-row" onclick="handleTableClick('CSL')">
+            <td>CSL</td>
+            <td></td>
+            <td>Industry</td>
+            <td>12.80B</td>
+        </tr>
+        
+
+        <tr id="row-FDX" class="table-row" onclick="handleTableClick('FDX')">
+            <td>FDX</td>
+            <td></td>
+            <td>Industry</td>
+            <td>58.00B</td>
+        </tr>
+        
+
+        <tr id="row-GE" class="table-row" onclick="handleTableClick('GE')">
+            <td>GE</td>
+            <td></td>
+            <td>Industry</td>
+            <td>105.08B</td>
+        </tr>
+        
+
+        <tr id="row-HON" class="table-row" onclick="handleTableClick('HON')">
+            <td>HON</td>
+            <td></td>
+            <td>Industry</td>
+            <td>133.54B</td>
+        </tr>
+        
+
+        <tr id="row-MMM" class="table-row" onclick="handleTableClick('MMM')">
+            <td>MMM</td>
+            <td></td>
+            <td>Industry</td>
+            <td>84.71B</td>
+        </tr>
+        
+
+        <tr id="row-NLSN" class="table-row" onclick="handleTableClick('NLSN')">
+            <td>NLSN</td>
+            <td></td>
+            <td>Industry</td>
+            <td>8.79B</td>
+        </tr>
+        
+
+        <tr id="row-RHI" class="table-row" onclick="handleTableClick('RHI')">
+            <td>RHI</td>
+            <td></td>
+            <td>Industry</td>
+            <td>13.32B</td>
+        </tr>
+        
+
+        <tr id="row-UPS" class="table-row" onclick="handleTableClick('UPS')">
+            <td>UPS</td>
+            <td></td>
+            <td>Industry</td>
+            <td>175.45B</td>
+        </tr>
+        
+
+        <tr id="row-MPC" class="table-row" onclick="handleTableClick('MPC')">
+            <td>MPC</td>
+            <td></td>
+            <td>Energy</td>
+            <td>45.05B</td>
+        </tr>
+        
+
+        <tr id="row-CLR" class="table-row" onclick="handleTableClick('CLR')">
+            <td>CLR</td>
+            <td></td>
+            <td>Energy</td>
+            <td>22.29B</td>
+        </tr>
+        
+
+        <tr id="row-HFC" class="table-row" onclick="handleTableClick('HFC')">
+            <td>HFC</td>
+            <td></td>
+            <td>Energy</td>
+            <td>5.93B</td>
+        </tr>
+        
+
+        <tr id="row-MRO" class="table-row" onclick="handleTableClick('MRO')">
+            <td>MRO</td>
+            <td></td>
+            <td>Energy</td>
+            <td>16.94B</td>
+        </tr>
+        
+
+        <tr id="row-PXD" class="table-row" onclick="handleTableClick('PXD')">
+            <td>PXD</td>
+            <td></td>
+            <td>Energy</td>
+            <td>58.26B</td>
+        </tr>
+        
+
+        <tr id="row-TRGP" class="table-row" onclick="handleTableClick('TRGP')">
+            <td>TRGP</td>
+            <td></td>
+            <td>Energy</td>
+            <td>16.05B</td>
+        </tr>
+        
+
+        <tr id="row-DVN" class="table-row" onclick="handleTableClick('DVN')">
+            <td>DVN</td>
+            <td></td>
+            <td>Energy</td>
+            <td>39.46B</td>
+        </tr>
+        
+
+        <tr id="row-NEE" class="table-row" onclick="handleTableClick('NEE')">
+            <td>NEE</td>
+            <td></td>
+            <td>Energy</td>
+            <td>161.67B</td>
+        </tr>
+        
+
+        <tr id="row-EOG" class="table-row" onclick="handleTableClick('EOG')">
+            <td>EOG</td>
+            <td></td>
+            <td>Energy</td>
+            <td>67.79B</td>
+        </tr>
+        
+
+        <tr id="row-XOM" class="table-row" onclick="handleTableClick('XOM')">
+            <td>XOM</td>
+            <td></td>
+            <td>Energy</td>
+            <td>358.11B</td>
+        </tr>
+        
+
+        <tr id="row-JPM" class="table-row" onclick="handleTableClick('JPM')">
+            <td>JPM</td>
+            <td></td>
+            <td>Financial</td>
+            <td>413.69B</td>
+        </tr>
+        
+
+        <tr id="row-V" class="table-row" onclick="handleTableClick('V')">
+            <td>V</td>
+            <td></td>
+            <td>Financial</td>
+            <td>425.98B</td>
+        </tr>
+        
+
+        <tr id="row-MA" class="table-row" onclick="handleTableClick('MA')">
+            <td>MA</td>
+            <td></td>
+            <td>Financial</td>
+            <td>339.49B</td>
+        </tr>
+        
+
+        <tr id="row-C" class="table-row" onclick="handleTableClick('C')">
+            <td>C</td>
+            <td></td>
+            <td>Financial</td>
+            <td>113.60B</td>
+        </tr>
+        
+
+        <tr id="row-BAC" class="table-row" onclick="handleTableClick('BAC')">
+            <td>BAC</td>
+            <td></td>
+            <td>Financial</td>
+            <td>345.98B</td>
+        </tr>
+        
+
+        <tr id="row-WFC" class="table-row" onclick="handleTableClick('WFC')">
+            <td>WFC</td>
+            <td></td>
+            <td>Financial</td>
+            <td>196.14B</td>
+        </tr>
+        
+
+        <tr id="row-SCHW" class="table-row" onclick="handleTableClick('SCHW')">
+            <td>SCHW</td>
+            <td></td>
+            <td>Financial</td>
+            <td>163.32B</td>
+        </tr>
+        
+
+        <tr id="row-MET" class="table-row" onclick="handleTableClick('MET')">
+            <td>MET</td>
+            <td></td>
+            <td>Financial</td>
+            <td>56.48B</td>
+        </tr>
+        
+
+        <tr id="row-BLK" class="table-row" onclick="handleTableClick('BLK')">
+            <td>BLK</td>
+            <td></td>
+            <td>Financial</td>
+            <td>112.30B</td>
+        </tr>
+        
+
+        <tr id="row-RY" class="table-row" onclick="handleTableClick('RY')">
+            <td>RY</td>
+            <td></td>
+            <td>Financial</td>
+            <td>159.91B</td>
+        </tr>
+        
+
+        <tr id="row-SPY" class="table-row" onclick="handleTableClick('SPY')">
+            <td>SPY</td>
+            <td></td>
+            <td>ETF</td>
+            <td>N/A</td>
+        </tr>
+        
+
+        <tr id="row-VOO" class="table-row" onclick="handleTableClick('VOO')">
+            <td>VOO</td>
+            <td></td>
+            <td>ETF</td>
+            <td>N/A</td>
+        </tr>
+        
+
+        <tr id="row-QQQ" class="table-row" onclick="handleTableClick('QQQ')">
+            <td>QQQ</td>
+            <td></td>
+            <td>ETF</td>
+            <td>N/A</td>
+        </tr>
+        
+
+        <tr id="row-GLD" class="table-row" onclick="handleTableClick('GLD')">
+            <td>GLD</td>
+            <td></td>
+            <td>ETF</td>
+            <td>N/A</td>
+        </tr>
+        
+
+        <tr id="row-XLF" class="table-row" onclick="handleTableClick('XLF')">
+            <td>XLF</td>
+            <td></td>
+            <td>ETF</td>
+            <td>N/A</td>
+        </tr>
+        
+
+        <tr id="row-VWO" class="table-row" onclick="handleTableClick('VWO')">
+            <td>VWO</td>
+            <td></td>
+            <td>ETF</td>
+            <td>N/A</td>
+        </tr>
+        
+
+        <tr id="row-XLU" class="table-row" onclick="handleTableClick('XLU')">
+            <td>XLU</td>
+            <td></td>
+            <td>ETF</td>
+            <td>N/A</td>
+        </tr>
+        
+
+        <tr id="row-XLV" class="table-row" onclick="handleTableClick('XLV')">
+            <td>XLV</td>
+            <td></td>
+            <td>ETF</td>
+            <td>N/A</td>
+        </tr>
+        
+
+        <tr id="row-VEA" class="table-row" onclick="handleTableClick('VEA')">
+            <td>VEA</td>
+            <td></td>
+            <td>ETF</td>
+            <td>N/A</td>
+        </tr>
+        
+
+        <tr id="row-VTV" class="table-row" onclick="handleTableClick('VTV')">
+            <td>VTV</td>
+            <td></td>
+            <td>ETF</td>
+            <td>N/A</td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="js/visualization.js"></script>
+</body>
+</html>

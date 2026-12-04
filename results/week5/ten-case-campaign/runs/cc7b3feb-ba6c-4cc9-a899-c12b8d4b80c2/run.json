@@ -1,0 +1,59 @@
+{
+  "task": "financial-analysis-3",
+  "platform_run_id": "cc7b3feb-ba6c-4cc9-a899-c12b8d4b80c2",
+  "model": "qwen3.5-plus",
+  "checkpoints": [
+    {
+      "stage": "llm_stage_1_soros_q3_accession",
+      "attempt": 1,
+      "output": {
+        "accession_number": "0001193125-25-281497"
+      },
+      "token_usage": {
+        "prompt_tokens": 1619,
+        "completion_tokens": 551,
+        "total_tokens": 2170,
+        "completion_tokens_details": {
+          "text_tokens": 551
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 1619
+        }
+      },
+      "code": "llm_stage_1_soros_q3_accession-1.py"
+    },
+    {
+      "stage": "llm_stage_2_soros_aum_retrieval",
+      "attempt": 1,
+      "token_usage": {
+        "prompt_tokens": 1799,
+        "completion_tokens": 820,
+        "total_tokens": 2619,
+        "completion_tokens_details": {
+          "text_tokens": 820
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 1799
+        }
+      },
+      "retry_feedback": ""
+    },
+    {
+      "stage": "llm_stage_2_soros_aum_retrieval",
+      "attempt": 2,
+      "token_usage": {
+        "prompt_tokens": 2701,
+        "completion_tokens": 820,
+        "total_tokens": 3521,
+        "completion_tokens_details": {
+          "text_tokens": 820
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 2701
+        }
+      },
+      "retry_feedback": ""
+    }
+  ],
+  "error": "Node llm_stage_2_soros_aum_retrieval did not finish: "
+}

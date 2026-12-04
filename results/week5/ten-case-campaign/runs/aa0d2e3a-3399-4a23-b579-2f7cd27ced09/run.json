@@ -1,0 +1,40 @@
+{
+  "task": "financial-analysis-1",
+  "platform_run_id": "aa0d2e3a-3399-4a23-b579-2f7cd27ced09",
+  "model": "qwen3.5-plus",
+  "checkpoints": [
+    {
+      "stage": "llm_search_renaissance_q3",
+      "attempt": 1,
+      "token_usage": {
+        "prompt_tokens": 1696,
+        "completion_tokens": 320,
+        "total_tokens": 2016,
+        "completion_tokens_details": {
+          "text_tokens": 320
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 1696
+        }
+      },
+      "retry_feedback": "Traceback (most recent call last):\n  File \"/tmp/current-stage.py\", line 2, in <module>\n    from thefuzz import process\nModuleNotFoundError: No module named 'thefuzz'\n"
+    },
+    {
+      "stage": "llm_search_renaissance_q3",
+      "attempt": 2,
+      "token_usage": {
+        "prompt_tokens": 2125,
+        "completion_tokens": 955,
+        "total_tokens": 3080,
+        "completion_tokens_details": {
+          "text_tokens": 955
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 2125
+        }
+      },
+      "retry_feedback": "Node reported Could not parse search results: "
+    }
+  ],
+  "error": "Node llm_search_renaissance_q3 did not finish: Node reported Could not parse search results: "
+}

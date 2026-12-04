@@ -6,12 +6,15 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 
-def run_case(origin, platform, target):
+def run_case(origin, platform, target, seed_run=None):
     outcome = {"target": target}
     try:
-        payload = json.dumps({"mode": "llm-plan", "target": target}).encode("utf8")
+        payload = {"mode": "llm-plan", "target": target}
+        if seed_run is not None:
+            payload["seed_run"] = seed_run
+            outcome["source_run"] = seed_run
         request = Request(
-            origin + "/test/week4/launch", data=payload,
+            origin + "/test/week4/launch", data=json.dumps(payload).encode("utf8"),
             headers={"Origin": origin, "Content-Type": "application/json"},
         )
         with urlopen(request, timeout=30) as response:
@@ -40,7 +43,10 @@ def main():
     parser.add_argument("workspace", type=Path, help="Prepared SkillLearnBench checkout")
     parser.add_argument("--origin", default="http://127.0.0.1:3013")
     parser.add_argument("--target", action="append", help="Repeat to run specific cases")
+    parser.add_argument("--seed-run", help="Previous autonomous stock run to refine")
     args = parser.parse_args()
+    if args.seed_run and (not args.target or len(args.target) != 1):
+        parser.error("--seed-run requires exactly one --target")
 
     cases = json.loads((Path(__file__).parent / "qwen/cases.json").read_text(encoding="utf8"))
     targets = args.target or [f"{case['family']}-{case['instance']}" for case in cases]
@@ -51,7 +57,7 @@ def main():
     all_passed = True
     with report.open("x", encoding="utf8") as stream:
         for target in targets:
-            outcome = run_case(args.origin.rstrip("/"), campaign / "platform", target)
+            outcome = run_case(args.origin.rstrip("/"), campaign / "platform", target, args.seed_run)
             all_passed &= outcome.get("treatment_passed") is True
             line = json.dumps(outcome, ensure_ascii=False)
             stream.write(line + "\n")

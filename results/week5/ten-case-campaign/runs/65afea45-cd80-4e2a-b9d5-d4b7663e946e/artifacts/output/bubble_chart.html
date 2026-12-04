@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Bubble Chart</title>
+    <script src="/root/output/js/d3.v6.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        #chart {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .tooltip {
+            position: absolute;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border-radius: 4px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 1000;
+            font-size: 12px;
+            max-width: 250px;
+        }
+        .tooltip.visible {
+            opacity: 1;
+        }
+        .bubble {
+            cursor: pointer;
+            transition: stroke-width 0.2s;
+        }
+        .bubble.selected {
+            stroke: #000;
+            stroke-width: 3px;
+        }
+        .legend {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .legend-item {
+            display: inline-block;
+            margin-right: 15px;
+            margin-bottom: 5px;
+        }
+        .legend-color {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 5px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div id="chart"></div>
+    <div class="tooltip" id="tooltip"></div>
+    <div class="legend" id="legend"></div>
+    
+    <script>
+        // Data from Python processing
+        const stocks = [{"ticker": "AMZN", "sector": "Information Technology", "full_name": "Amazon.com, Inc.", "marketCap_raw": 1641026945024.0, "marketCap_formatted": "1.64T", "is_etf": false}, {"ticker": "MSFT", "sector": "Information Technology", "full_name": "Microsoft Corporation", "marketCap_raw": 2252284624896.0, "marketCap_formatted": "2.25T", "is_etf": false}, {"ticker": "AAPL", "sector": "Information Technology", "full_name": "Apple Inc.", "marketCap_raw": 2676055080960.0, "marketCap_formatted": "2.68T", "is_etf": false}, {"ticker": "INTC", "sector": "Information Technology", "full_name": "Intel Corporation", "marketCap_raw": 193216397312.0, "marketCap_formatted": "193.22B", "is_etf": false}, {"ticker": "NFLX", "sector": "Information Technology", "full_name": "Netflix, Inc.", "marketCap_raw": 168972320768.0, "marketCap_formatted": "168.97B", "is_etf": false}, {"ticker": "CSCO", "sector": "Information Technology", "full_name": "Cisco Systems, Inc.", "marketCap_raw": 232508899328.0, "marketCap_formatted": "232.51B", "is_etf": false}, {"ticker": "AMD", "sector": "Information Technology", "full_name": "Advanced Micro Devices, Inc.", "marketCap_raw": 184640258048.0, "marketCap_formatted": "184.64B", "is_etf": false}, {"ticker": "FB", "sector": "Information Technology", "full_name": "Meta Platforms, Inc.", "marketCap_raw": 589272776704.0, "marketCap_formatted": "589.27B", "is_etf": false}, {"ticker": "NVDA", "sector": "Information Technology", "full_name": "NVIDIA Corporation", "marketCap_raw": 659208732672.0, "marketCap_formatted": "659.21B", "is_etf": false}, {"ticker": "TSM", "sector": "Information Technology", "full_name": "Taiwan Semiconductor Manufacturing Company Limited", "marketCap_raw": 553428582400.0, "marketCap_formatted": "553.43B", "is_etf": false}, {"ticker": "BA", "sector": "Industry", "full_name": "The Boeing Company", "marketCap_raw": 113843945472.0, "marketCap_formatted": "113.84B", "is_etf": false}, {"ticker": "TSLA", "sector": "Industry", "full_name": "Tesla, Inc.", "marketCap_raw": 935729627136.0, "marketCap_formatted": "935.73B", "is_etf": false}, {"ticker": "CSL", "sector": "Industry", "full_name": "Carlisle Companies Incorporated", "marketCap_raw": 12796552192.0, "marketCap_formatted": "12.80B", "is_etf": false}, {"ticker": "FDX", "sector": "Industry", "full_name": "FedEx Corporation", "marketCap_raw": 58004361216.0, "marketCap_formatted": "58.00B", "is_etf": false}, {"ticker": "GE", "sector": "Industry", "full_name": "General Electric Company", "marketCap_raw": 105084002304.0, "marketCap_formatted": "105.08B", "is_etf": false}, {"ticker": "HON", "sector": "Industry", "full_name": "Honeywell International Inc.", "marketCap_raw": 133542674432.0, "marketCap_formatted": "133.54B", "is_etf": false}, {"ticker": "MMM", "sector": "Industry", "full_name": "3M Company", "marketCap_raw": 84705558528.0, "marketCap_formatted": "84.71B", "is_etf": false}, {"ticker": "NLSN", "sector": "Industry", "full_name": "Nielsen Holdings plc", "marketCap_raw": 8785813504.0, "marketCap_formatted": "8.79B", "is_etf": false}, {"ticker": "RHI", "sector": "Industry", "full_name": "Robert Half International Inc.", "marketCap_raw": 13321060352.0, "marketCap_formatted": "13.32B", "is_etf": false}, {"ticker": "UPS", "sector": "Industry", "full_name": "United Parcel Service, Inc.", "marketCap_raw": 175445098496.0, "marketCap_formatted": "175.45B", "is_etf": false}, {"ticker": "MPC", "sector": "Energy", "full_name": "Marathon Petroleum Corporation", "marketCap_raw": 45047865344.0, "marketCap_formatted": "45.05B", "is_etf": false}, {"ticker": "CLR", "sector": "Energy", "full_name": "Continental Resources, Inc.", "marketCap_raw": 22289037312.0, "marketCap_formatted": "22.29B", "is_etf": false}, {"ticker": "HFC", "sector": "Energy", "full_name": "HF Sinclair Corporation", "marketCap_raw": 5931642880.0, "marketCap_formatted": "5.93B", "is_etf": false}, {"ticker": "MRO", "sector": "Energy", "full_name": "Marathon Oil Corporation", "marketCap_raw": 16939173888.0, "marketCap_formatted": "16.94B", "is_etf": false}, {"ticker": "PXD", "sector": "Energy", "full_name": "Pioneer Natural Resources Company", "marketCap_raw": 58258157568.0, "marketCap_formatted": "58.26B", "is_etf": false}, {"ticker": "TRGP", "sector": "Energy", "full_name": "Targa Resources Corp.", "marketCap_raw": 16051697664.0, "marketCap_formatted": "16.05B", "is_etf": false}, {"ticker": "DVN", "sector": "Energy", "full_name": "Devon Energy Corporation", "marketCap_raw": 39456538624.0, "marketCap_formatted": "39.46B", "is_etf": false}, {"ticker": "NEE", "sector": "Energy", "full_name": "NextEra Energy, Inc.", "marketCap_raw": 161670889472.0, "marketCap_formatted": "161.67B", "is_etf": false}, {"ticker": "EOG", "sector": "Energy", "full_name": "EOG Resources, Inc.", "marketCap_raw": 67788046336.0, "marketCap_formatted": "67.79B", "is_etf": false}, {"ticker": "XOM", "sector": "Energy", "full_name": "Exxon Mobil Corporation", "marketCap_raw": 358105841664.0, "marketCap_formatted": "358.11B", "is_etf": false}, {"ticker": "JPM", "sector": "Financial", "full_name": "JPMorgan Chase & Co.", "marketCap_raw": 413688692736.0, "marketCap_formatted": "413.69B", "is_etf": false}, {"ticker": "V", "sector": "Financial", "full_name": "Visa Inc.", "marketCap_raw": 425984884736.0, "marketCap_formatted": "425.98B", "is_etf": false}, {"ticker": "MA", "sector": "Financial", "full_name": "Mastercard Incorporated", "marketCap_raw": 339492438016.0, "marketCap_formatted": "339.49B", "is_etf": false}, {"ticker": "C", "sector": "Financial", "full_name": "Citigroup Inc.", "marketCap_raw": 113604034560.0, "marketCap_formatted": "113.60B", "is_etf": false}, {"ticker": "BAC", "sector": "Financial", "full_name": "Bank of America Corporation", "marketCap_raw": 345982500864.0, "marketCap_formatted": "345.98B", "is_etf": false}, {"ticker": "WFC", "sector": "Financial", "full_name": "Wells Fargo & Company", "marketCap_raw": 196144660480.0, "marketCap_formatted": "196.14B", "is_etf": false}, {"ticker": "SCHW", "sector": "Financial", "full_name": "The Charles Schwab Corporation", "marketCap_raw": 163315810304.0, "marketCap_formatted": "163.32B", "is_etf": false}, {"ticker": "MET", "sector": "Financial", "full_name": "MetLife, Inc.", "marketCap_raw": 56476585984.0, "marketCap_formatted": "56.48B", "is_etf": false}, {"ticker": "BLK", "sector": "Financial", "full_name": "BlackRock, Inc.", "marketCap_raw": 112296706048.0, "marketCap_formatted": "112.30B", "is_etf": false}, {"ticker": "RY", "sector": "Financial", "full_name": "Royal Bank of Canada", "marketCap_raw": 159908069376.0, "marketCap_formatted": "159.91B", "is_etf": false}];
+        const sectors = ["Energy", "Financial", "Industry", "Information Technology"];
+        
+        // Chart dimensions
+        const width = 1000;
+        const height = 600;
+        const margin = 60;
+        
+        // Create SVG
+        const svg = d3.select("#chart")
+            .append("svg")
+            .attr("width", width)
+            .attr("height", height)
+            .attr("viewBox", `0 0 ${width} ${height}`);
+        
+        // Color scale for sectors
+        const colorScale = d3.scaleOrdinal()
+            .domain(sectors)
+            .range(d3.schemeCategory10);
+        
+        // Create legend
+        const legend = d3.select("#legend");
+        sectors.forEach(sector => {
+            const item = legend.append("div").attr("class", "legend-item");
+            item.append("span")
+                .attr("class", "legend-color")
+                .style("background-color", colorScale(sector));
+            item.append("span").text(sector);
+        });
+        
+        // Scale for bubble size based on market cap
+        const marketCaps = stocks.map(s => s.marketCap_raw).filter(v => v !== null);
+        const minCap = Math.min(...marketCaps);
+        const maxCap = Math.max(...marketCaps);
+        
+        const sizeScale = d3.scaleSqrt()
+            .domain([minCap, maxCap])
+            .range([10, 40]);
+        
+        // Prepare nodes for force simulation
+        const nodes = stocks.map((stock, i) => ({
+            ...stock,
+            x: width / 2 + (i % 10) * 20 - 100,
+            y: height / 2 + Math.floor(i / 10) * 20 - 100,
+            vx: 0,
+            vy: 0,
+            radius: sizeScale(stock.marketCap_raw)
+        }));
+        
+        // Create force simulation
+        const simulation = d3.forceSimulation(nodes)
+            .force("charge", d3.forceManyBody().strength(-50))
+            .force("collide", d3.forceCollide().radius(d => d.radius + 2).iterations(2))
+            .force("x", d3.forceX(width / 2).strength(0.1))
+            .force("y", d3.forceY(height / 2).strength(0.1))
+            .on("tick", ticked);
+        
+        // Add sector-based clustering by adjusting forceX and forceY targets
+        const sectorCenters = {};
+        const sectorCounts = {};
+        
+        // Calculate center positions for each sector
+        sectors.forEach((sector, i) => {
+            const angle = (i / sectors.length) * 2 * Math.PI;
+            const radius = 150;
+            sectorCenters[sector] = {
+                x: width / 2 + Math.cos(angle) * radius,
+                y: height / 2 + Math.sin(angle) * radius
+            };
+            sectorCounts[sector] = 0;
+        });
+        
+        // Update forces to cluster by sector
+        simulation.force("x", d3.forceX(d => sectorCenters[d.sector].x).strength(0.8))
+                  .force("y", d3.forceY(d => sectorCenters[d.sector].y).strength(0.8));
+        
+        // Draw bubbles
+        const bubbles = svg.selectAll(".bubble")
+            .data(nodes)
+            .enter()
+            .append("circle")
+            .attr("class", "bubble")
+            .attr("r", d => d.radius)
+            .attr("fill", d => colorScale(d.sector))
+            .attr("stroke", "#fff")
+            .attr("stroke-width", 1)
+            .on("mouseover", function(event, d) {
+                // Show tooltip only for non-ETF stocks (which we already filtered)
+                const tooltip = d3.select("#tooltip");
+                tooltip.classed("visible", true)
+                    .html(`<strong>${d.ticker}</strong><br/>${d.full_name}<br/>Sector: ${d.sector}`)
+                    .style("left", (event.pageX + 10) + "px")
+                    .style("top", (event.pageY - 10) + "px");
+            })
+            .on("mouseout", function() {
+                d3.select("#tooltip").classed("visible", false);
+            })
+            .on("click", function(event, d) {
+                // Toggle selected class
+                d3.select(this).classed("selected", !d3.select(this).classed("selected"));
+                event.stopPropagation();
+            });
+        
+        // Click on background to deselect all
+        svg.on("click", function() {
+            d3.selectAll(".bubble").classed("selected", false);
+        });
+        
+        function ticked() {
+            bubbles
+                .attr("cx", d => d.x)
+                .attr("cy", d => d.y);
+        }
+        
+        // Stop simulation after sufficient iterations for determinism
+        setTimeout(() => {
+            simulation.stop();
+        }, 1000);
+    </script>
+</body>
+</html>

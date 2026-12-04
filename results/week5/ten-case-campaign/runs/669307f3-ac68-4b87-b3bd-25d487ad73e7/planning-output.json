@@ -1,0 +1,54 @@
+{
+  "response": {
+    "stages": [
+      {
+        "id": "extract-source-data",
+        "skill": "xlsx",
+        "input": "/root/gdp.xlsx",
+        "output": "checkpoint-extracted-data.json",
+        "guidance": "Load the 'Data' sheet from gdp.xlsx. Extract the numeric year headers from row 4 (columns H to M) and the series codes from column B. Specifically extract the data blocks for Exports (rows 21-26), Imports (rows 28-33), and GDP (rows 35-40). Verify the alignment of series codes and years to ensure accurate lookup mapping for the GCC countries."
+      },
+      {
+        "id": "populate-lookup-ranges",
+        "skill": "xlsx",
+        "input": [
+          "/root/gdp.xlsx",
+          "checkpoint-extracted-data.json"
+        ],
+        "output": "checkpoint-populated-lookups.json",
+        "guidance": "Modify the 'Task' sheet in gdp.xlsx. Insert INDEX & MATCH formulas into the yellow cell ranges H12:L17, H19:L24, and H26:L31. Construct each formula to dynamically lookup values from the 'Data' sheet using two conditions: the series code found in column D of the 'Task' sheet and the year found in row 10 of the 'Task' sheet. Ensure formulas reference the correct indicator blocks (Exports, Imports, GDP) identified in the previous stage. Preserve all existing cell formatting and colors."
+      },
+      {
+        "id": "calculate-net-exports-stats",
+        "skill": "xlsx",
+        "input": [
+          "/root/gdp.xlsx",
+          "checkpoint-populated-lookups.json"
+        ],
+        "output": "checkpoint-net-exports-stats.json",
+        "guidance": "In the 'Task' sheet, calculate Net Exports as a percentage of GDP for the six GCC countries in the range H35:L40. The formula must be: ((Exports - Imports) / GDP) * 100, ensuring the result is scaled to display as a number like 12.3 rather than 0.123. Below this block, calculate the Min, Max, Median, Simple Mean, 25th Percentile, and 75th Percentile for these values using standard Excel functions (MIN, MAX, MEDIAN, AVERAGE, PERCENTILE.INC). Apply rounding within the formula to one decimal place if necessary, or rely on cell formatting while keeping the underlying value precise until the final step."
+      },
+      {
+        "id": "compute-weighted-mean",
+        "skill": "xlsx",
+        "input": [
+          "/root/gdp.xlsx",
+          "checkpoint-net-exports-stats.json"
+        ],
+        "output": "checkpoint-final-results.json",
+        "guidance": "Calculate the weighted mean of net exports as a percentage of GDP for the GCC using the SUMPRODUCT function in the designated output cell. The selection criterion for the weights is the GDP values corresponding to each country and year. The formula structure should be: SUMPRODUCT(NetExportsRange, GDPRange) / SUM(GDPRange). Ensure the calculation multiplies by 100 to match the required percentage display format (e.g., 12.3). Verify that no formula errors exist and that the original file format, including fonts and colors, remains unchanged."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3916,
+    "completion_tokens": 739,
+    "total_tokens": 4655,
+    "completion_tokens_details": {
+      "text_tokens": 739
+    },
+    "prompt_tokens_details": {
+      "text_tokens": 3916
+    }
+  }
+}

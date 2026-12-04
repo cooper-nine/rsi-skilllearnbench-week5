@@ -1,0 +1,1079 @@
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple/
+Collecting pytest
+  Downloading https://mirrors.aliyun.com/pypi/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl (411 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 411.8/411.8 kB 1.7 MB/s eta 0:00:00
+Collecting pytest-json-ctrf
+  Downloading https://mirrors.aliyun.com/pypi/packages/1a/d1/36f49df31032341734a6a2e76fec1a4b5b64ed6eaff764a8e16c0c634085/pytest_json_ctrf-0.6.5-py3-none-any.whl (11 kB)
+Collecting iniconfig>=2 (from pytest)
+  Downloading https://mirrors.aliyun.com/pypi/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Collecting packaging>=24 (from pytest)
+  Downloading https://mirrors.aliyun.com/pypi/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl (140 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 3.9 MB/s eta 0:00:00
+Collecting pluggy<2,>=1.6 (from pytest)
+  Downloading https://mirrors.aliyun.com/pypi/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl (27 kB)
+Collecting pygments>=2.15 (from pytest)
+  Downloading https://mirrors.aliyun.com/pypi/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl (1.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 980.2 kB/s eta 0:00:00
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 pytest-json-ctrf-0.6.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.6.5
+collecting ... collected 15 items
+
+../tests/test_outputs.py::test_0_diagnostic_info PASSED                  [  6%]
+../tests/test_outputs.py::test_output_structure_and_files[/root/output/index.html-index.html] PASSED [ 13%]
+../tests/test_outputs.py::test_output_structure_and_files[/root/output/js/d3.v6.min.js-D3.js v6 library] PASSED [ 20%]
+../tests/test_outputs.py::test_output_structure_and_files[/root/output/js/visualization.js-custom visualization.js] PASSED [ 26%]
+../tests/test_outputs.py::test_output_structure_and_files[/root/output/css/style.css-style.css] PASSED [ 33%]
+../tests/test_outputs.py::test_output_structure_and_files[/root/output/data/stock-descriptions.json-stock-descriptions.json] PASSED [ 40%]
+../tests/test_outputs.py::test_output_structure_and_files[/root/output/data/indiv-stock-indiv-stock/ directory] PASSED [ 46%]
+../tests/test_outputs.py::test_bubble_chart_rendering ERROR              [ 53%]
+../tests/test_outputs.py::test_data_table ERROR                          [ 60%]
+../tests/test_outputs.py::test_tooltips_non_etf_and_etf ERROR            [ 66%]
+../tests/test_outputs.py::test_interactive_linking ERROR                 [ 73%]
+../tests/test_outputs.py::test_market_cap_formatting ERROR               [ 80%]
+../tests/test_outputs.py::test_sector_clustering ERROR                   [ 86%]
+../tests/test_outputs.py::test_legend_completeness ERROR                 [ 93%]
+../tests/test_outputs.py::test_data_integrity PASSED                     [100%]
+
+==================================== ERRORS ====================================
+________________ ERROR at setup of test_bubble_chart_rendering _________________
+
+    @pytest.fixture(scope="module")
+    def browser_page():
+        """Launch browser and load the visualization with HTTP server."""
+        import http.server
+        import socketserver
+        import threading
+    
+        print("\n" + "="*60)
+        print("BROWSER PAGE FIXTURE - Starting")
+        print("="*60)
+    
+        # Check if index.html exists
+        if not os.path.exists(INDEX_HTML):
+            pytest.fail(f"index.html not found at {INDEX_HTML}")
+    
+        print(f"✓ index.html exists at {INDEX_HTML}")
+    
+        # Check file size
+        file_size = os.path.getsize(INDEX_HTML)
+        print(f"✓ index.html size: {file_size} bytes")
+    
+        # Start a simple HTTP server to serve files (fixes file:// CORS issue)
+        PORT = 8765
+        Handler = http.server.SimpleHTTPRequestHandler
+    
+        # Change to output directory
+        import os as os_module
+        original_dir = os_module.getcwd()
+        os_module.chdir(OUTPUT_DIR)
+    
+        class ReusableTCPServer(socketserver.TCPServer):
+            allow_reuse_address = True
+    
+        httpd = ReusableTCPServer(("", PORT), Handler)
+    
+        # Run server in background thread
+        server_thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        server_thread.start()
+        print(f"✓ HTTP server started on port {PORT}")
+    
+        # Read and display first 500 chars of HTML
+        with open(INDEX_HTML, 'r') as f:
+            html_preview = f.read(500)
+        print(f"✓ HTML preview (first 500 chars):\n{html_preview}\n")
+    
+        with sync_playwright() as p:
+            print("✓ Playwright started")
+    
+            browser = p.chromium.launch(headless=True)
+            print("✓ Chromium browser launched")
+    
+            page = browser.new_page()
+            print("✓ New page created")
+    
+            # Capture all console messages and errors for debugging
+            console_messages = []
+            def handle_console(msg):
+                message = f"[{msg.type.upper()}] {msg.text}"
+                console_messages.append(message)
+                print(f"  Browser console: {message}")
+            page.on("console", handle_console)
+    
+            # Capture page errors
+            page_errors = []
+            def handle_error(error):
+                error_msg = str(error)
+                page_errors.append(error_msg)
+                print(f"  ❌ Page error: {error_msg}")
+            page.on("pageerror", handle_error)
+    
+            # Capture network failures
+            def handle_request_failed(request):
+                print(f"  ❌ Request failed: {request.url} - {request.failure}")
+            page.on("requestfailed", handle_request_failed)
+    
+            # Load the HTML file via HTTP (not file://)
+            url = f"http://localhost:{PORT}/index.html"
+            print(f"Loading {url}")
+            try:
+                response = page.goto(url, wait_until="load", timeout=30000)
+                print(f"✓ Page loaded (status: {response.status if response else 'N/A'})")
+            except Exception as e:
+                print(f"❌ Failed to load page: {e}")
+                httpd.shutdown()
+                os_module.chdir(original_dir)
+                raise
+    
+            # Check page title
+            title = page.title()
+            print(f"✓ Page title: '{title}'")
+    
+            # Check for script tags
+            script_tags = page.locator('script').count()
+            print(f"✓ Found {script_tags} script tags")
+    
+            # Check for d3.js
+>           d3_loaded = page.evaluate("typeof d3 !== 'undefined'")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/playwright/sync_api/_generated.py:16876: in evaluate
+    self._sync(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/page.py:894: in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/frame.py:380: in evaluate
+    result = await self._channel.evaluateExpression(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x7e1984a09a60>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x7e1984b49940>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.evaluate: ReferenceError: d3 is not defined
+E               at eval (eval at evaluate (:370:30), <anonymous>:1:1)
+E               at eval (<anonymous>)
+E               at UtilityScript.evaluate (<anonymous>:370:30)
+E               at UtilityScript.<anonymous> (<anonymous>:1:44)
+
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/utils/zones.py:58: Error
+---------------------------- Captured stdout setup -----------------------------
+
+============================================================
+BROWSER PAGE FIXTURE - Starting
+============================================================
+✓ index.html exists at /root/output/index.html
+✓ index.html size: 4185 bytes
+✓ HTTP server started on port 8765
+✓ HTML preview (first 500 chars):
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Additional inline styles for layout specifics if needed */
+        #chart-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        #legend-container {
+            padding: 10px;
+
+
+✓ Playwright started
+✓ Chromium browser launched
+✓ New page created
+Loading http://localhost:8765/index.html
+  ❌ Page error: require is not defined
+✓ Page loaded (status: 200)
+✓ Page title: 'Stock Market Visualization'
+✓ Found 3 script tags
+---------------------------- Captured stderr setup -----------------------------
+127.0.0.1 - - [04/Dec/2026 06:01:54] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 06:01:54] "GET /css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 06:01:54] "GET /js/d3.v6.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 06:01:54] "GET /js/visualization.js HTTP/1.1" 200 -
+______________________ ERROR at setup of test_data_table _______________________
+
+    @pytest.fixture(scope="module")
+    def browser_page():
+        """Launch browser and load the visualization with HTTP server."""
+        import http.server
+        import socketserver
+        import threading
+    
+        print("\n" + "="*60)
+        print("BROWSER PAGE FIXTURE - Starting")
+        print("="*60)
+    
+        # Check if index.html exists
+        if not os.path.exists(INDEX_HTML):
+            pytest.fail(f"index.html not found at {INDEX_HTML}")
+    
+        print(f"✓ index.html exists at {INDEX_HTML}")
+    
+        # Check file size
+        file_size = os.path.getsize(INDEX_HTML)
+        print(f"✓ index.html size: {file_size} bytes")
+    
+        # Start a simple HTTP server to serve files (fixes file:// CORS issue)
+        PORT = 8765
+        Handler = http.server.SimpleHTTPRequestHandler
+    
+        # Change to output directory
+        import os as os_module
+        original_dir = os_module.getcwd()
+        os_module.chdir(OUTPUT_DIR)
+    
+        class ReusableTCPServer(socketserver.TCPServer):
+            allow_reuse_address = True
+    
+        httpd = ReusableTCPServer(("", PORT), Handler)
+    
+        # Run server in background thread
+        server_thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        server_thread.start()
+        print(f"✓ HTTP server started on port {PORT}")
+    
+        # Read and display first 500 chars of HTML
+        with open(INDEX_HTML, 'r') as f:
+            html_preview = f.read(500)
+        print(f"✓ HTML preview (first 500 chars):\n{html_preview}\n")
+    
+        with sync_playwright() as p:
+            print("✓ Playwright started")
+    
+            browser = p.chromium.launch(headless=True)
+            print("✓ Chromium browser launched")
+    
+            page = browser.new_page()
+            print("✓ New page created")
+    
+            # Capture all console messages and errors for debugging
+            console_messages = []
+            def handle_console(msg):
+                message = f"[{msg.type.upper()}] {msg.text}"
+                console_messages.append(message)
+                print(f"  Browser console: {message}")
+            page.on("console", handle_console)
+    
+            # Capture page errors
+            page_errors = []
+            def handle_error(error):
+                error_msg = str(error)
+                page_errors.append(error_msg)
+                print(f"  ❌ Page error: {error_msg}")
+            page.on("pageerror", handle_error)
+    
+            # Capture network failures
+            def handle_request_failed(request):
+                print(f"  ❌ Request failed: {request.url} - {request.failure}")
+            page.on("requestfailed", handle_request_failed)
+    
+            # Load the HTML file via HTTP (not file://)
+            url = f"http://localhost:{PORT}/index.html"
+            print(f"Loading {url}")
+            try:
+                response = page.goto(url, wait_until="load", timeout=30000)
+                print(f"✓ Page loaded (status: {response.status if response else 'N/A'})")
+            except Exception as e:
+                print(f"❌ Failed to load page: {e}")
+                httpd.shutdown()
+                os_module.chdir(original_dir)
+                raise
+    
+            # Check page title
+            title = page.title()
+            print(f"✓ Page title: '{title}'")
+    
+            # Check for script tags
+            script_tags = page.locator('script').count()
+            print(f"✓ Found {script_tags} script tags")
+    
+            # Check for d3.js
+>           d3_loaded = page.evaluate("typeof d3 !== 'undefined'")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/playwright/sync_api/_generated.py:16876: in evaluate
+    self._sync(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/page.py:894: in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/frame.py:380: in evaluate
+    result = await self._channel.evaluateExpression(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x7e1984a09a60>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x7e1984b49940>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.evaluate: ReferenceError: d3 is not defined
+E               at eval (eval at evaluate (:370:30), <anonymous>:1:1)
+E               at eval (<anonymous>)
+E               at UtilityScript.evaluate (<anonymous>:370:30)
+E               at UtilityScript.<anonymous> (<anonymous>:1:44)
+
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/utils/zones.py:58: Error
+_______________ ERROR at setup of test_tooltips_non_etf_and_etf ________________
+
+    @pytest.fixture(scope="module")
+    def browser_page():
+        """Launch browser and load the visualization with HTTP server."""
+        import http.server
+        import socketserver
+        import threading
+    
+        print("\n" + "="*60)
+        print("BROWSER PAGE FIXTURE - Starting")
+        print("="*60)
+    
+        # Check if index.html exists
+        if not os.path.exists(INDEX_HTML):
+            pytest.fail(f"index.html not found at {INDEX_HTML}")
+    
+        print(f"✓ index.html exists at {INDEX_HTML}")
+    
+        # Check file size
+        file_size = os.path.getsize(INDEX_HTML)
+        print(f"✓ index.html size: {file_size} bytes")
+    
+        # Start a simple HTTP server to serve files (fixes file:// CORS issue)
+        PORT = 8765
+        Handler = http.server.SimpleHTTPRequestHandler
+    
+        # Change to output directory
+        import os as os_module
+        original_dir = os_module.getcwd()
+        os_module.chdir(OUTPUT_DIR)
+    
+        class ReusableTCPServer(socketserver.TCPServer):
+            allow_reuse_address = True
+    
+        httpd = ReusableTCPServer(("", PORT), Handler)
+    
+        # Run server in background thread
+        server_thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        server_thread.start()
+        print(f"✓ HTTP server started on port {PORT}")
+    
+        # Read and display first 500 chars of HTML
+        with open(INDEX_HTML, 'r') as f:
+            html_preview = f.read(500)
+        print(f"✓ HTML preview (first 500 chars):\n{html_preview}\n")
+    
+        with sync_playwright() as p:
+            print("✓ Playwright started")
+    
+            browser = p.chromium.launch(headless=True)
+            print("✓ Chromium browser launched")
+    
+            page = browser.new_page()
+            print("✓ New page created")
+    
+            # Capture all console messages and errors for debugging
+            console_messages = []
+            def handle_console(msg):
+                message = f"[{msg.type.upper()}] {msg.text}"
+                console_messages.append(message)
+                print(f"  Browser console: {message}")
+            page.on("console", handle_console)
+    
+            # Capture page errors
+            page_errors = []
+            def handle_error(error):
+                error_msg = str(error)
+                page_errors.append(error_msg)
+                print(f"  ❌ Page error: {error_msg}")
+            page.on("pageerror", handle_error)
+    
+            # Capture network failures
+            def handle_request_failed(request):
+                print(f"  ❌ Request failed: {request.url} - {request.failure}")
+            page.on("requestfailed", handle_request_failed)
+    
+            # Load the HTML file via HTTP (not file://)
+            url = f"http://localhost:{PORT}/index.html"
+            print(f"Loading {url}")
+            try:
+                response = page.goto(url, wait_until="load", timeout=30000)
+                print(f"✓ Page loaded (status: {response.status if response else 'N/A'})")
+            except Exception as e:
+                print(f"❌ Failed to load page: {e}")
+                httpd.shutdown()
+                os_module.chdir(original_dir)
+                raise
+    
+            # Check page title
+            title = page.title()
+            print(f"✓ Page title: '{title}'")
+    
+            # Check for script tags
+            script_tags = page.locator('script').count()
+            print(f"✓ Found {script_tags} script tags")
+    
+            # Check for d3.js
+>           d3_loaded = page.evaluate("typeof d3 !== 'undefined'")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/playwright/sync_api/_generated.py:16876: in evaluate
+    self._sync(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/page.py:894: in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/frame.py:380: in evaluate
+    result = await self._channel.evaluateExpression(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x7e1984a09a60>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x7e1984b49940>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.evaluate: ReferenceError: d3 is not defined
+E               at eval (eval at evaluate (:370:30), <anonymous>:1:1)
+E               at eval (<anonymous>)
+E               at UtilityScript.evaluate (<anonymous>:370:30)
+E               at UtilityScript.<anonymous> (<anonymous>:1:44)
+
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/utils/zones.py:58: Error
+__________________ ERROR at setup of test_interactive_linking __________________
+
+    @pytest.fixture(scope="module")
+    def browser_page():
+        """Launch browser and load the visualization with HTTP server."""
+        import http.server
+        import socketserver
+        import threading
+    
+        print("\n" + "="*60)
+        print("BROWSER PAGE FIXTURE - Starting")
+        print("="*60)
+    
+        # Check if index.html exists
+        if not os.path.exists(INDEX_HTML):
+            pytest.fail(f"index.html not found at {INDEX_HTML}")
+    
+        print(f"✓ index.html exists at {INDEX_HTML}")
+    
+        # Check file size
+        file_size = os.path.getsize(INDEX_HTML)
+        print(f"✓ index.html size: {file_size} bytes")
+    
+        # Start a simple HTTP server to serve files (fixes file:// CORS issue)
+        PORT = 8765
+        Handler = http.server.SimpleHTTPRequestHandler
+    
+        # Change to output directory
+        import os as os_module
+        original_dir = os_module.getcwd()
+        os_module.chdir(OUTPUT_DIR)
+    
+        class ReusableTCPServer(socketserver.TCPServer):
+            allow_reuse_address = True
+    
+        httpd = ReusableTCPServer(("", PORT), Handler)
+    
+        # Run server in background thread
+        server_thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        server_thread.start()
+        print(f"✓ HTTP server started on port {PORT}")
+    
+        # Read and display first 500 chars of HTML
+        with open(INDEX_HTML, 'r') as f:
+            html_preview = f.read(500)
+        print(f"✓ HTML preview (first 500 chars):\n{html_preview}\n")
+    
+        with sync_playwright() as p:
+            print("✓ Playwright started")
+    
+            browser = p.chromium.launch(headless=True)
+            print("✓ Chromium browser launched")
+    
+            page = browser.new_page()
+            print("✓ New page created")
+    
+            # Capture all console messages and errors for debugging
+            console_messages = []
+            def handle_console(msg):
+                message = f"[{msg.type.upper()}] {msg.text}"
+                console_messages.append(message)
+                print(f"  Browser console: {message}")
+            page.on("console", handle_console)
+    
+            # Capture page errors
+            page_errors = []
+            def handle_error(error):
+                error_msg = str(error)
+                page_errors.append(error_msg)
+                print(f"  ❌ Page error: {error_msg}")
+            page.on("pageerror", handle_error)
+    
+            # Capture network failures
+            def handle_request_failed(request):
+                print(f"  ❌ Request failed: {request.url} - {request.failure}")
+            page.on("requestfailed", handle_request_failed)
+    
+            # Load the HTML file via HTTP (not file://)
+            url = f"http://localhost:{PORT}/index.html"
+            print(f"Loading {url}")
+            try:
+                response = page.goto(url, wait_until="load", timeout=30000)
+                print(f"✓ Page loaded (status: {response.status if response else 'N/A'})")
+            except Exception as e:
+                print(f"❌ Failed to load page: {e}")
+                httpd.shutdown()
+                os_module.chdir(original_dir)
+                raise
+    
+            # Check page title
+            title = page.title()
+            print(f"✓ Page title: '{title}'")
+    
+            # Check for script tags
+            script_tags = page.locator('script').count()
+            print(f"✓ Found {script_tags} script tags")
+    
+            # Check for d3.js
+>           d3_loaded = page.evaluate("typeof d3 !== 'undefined'")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/playwright/sync_api/_generated.py:16876: in evaluate
+    self._sync(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/page.py:894: in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/frame.py:380: in evaluate
+    result = await self._channel.evaluateExpression(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x7e1984a09a60>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x7e1984b49940>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.evaluate: ReferenceError: d3 is not defined
+E               at eval (eval at evaluate (:370:30), <anonymous>:1:1)
+E               at eval (<anonymous>)
+E               at UtilityScript.evaluate (<anonymous>:370:30)
+E               at UtilityScript.<anonymous> (<anonymous>:1:44)
+
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/utils/zones.py:58: Error
+_________________ ERROR at setup of test_market_cap_formatting _________________
+
+    @pytest.fixture(scope="module")
+    def browser_page():
+        """Launch browser and load the visualization with HTTP server."""
+        import http.server
+        import socketserver
+        import threading
+    
+        print("\n" + "="*60)
+        print("BROWSER PAGE FIXTURE - Starting")
+        print("="*60)
+    
+        # Check if index.html exists
+        if not os.path.exists(INDEX_HTML):
+            pytest.fail(f"index.html not found at {INDEX_HTML}")
+    
+        print(f"✓ index.html exists at {INDEX_HTML}")
+    
+        # Check file size
+        file_size = os.path.getsize(INDEX_HTML)
+        print(f"✓ index.html size: {file_size} bytes")
+    
+        # Start a simple HTTP server to serve files (fixes file:// CORS issue)
+        PORT = 8765
+        Handler = http.server.SimpleHTTPRequestHandler
+    
+        # Change to output directory
+        import os as os_module
+        original_dir = os_module.getcwd()
+        os_module.chdir(OUTPUT_DIR)
+    
+        class ReusableTCPServer(socketserver.TCPServer):
+            allow_reuse_address = True
+    
+        httpd = ReusableTCPServer(("", PORT), Handler)
+    
+        # Run server in background thread
+        server_thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        server_thread.start()
+        print(f"✓ HTTP server started on port {PORT}")
+    
+        # Read and display first 500 chars of HTML
+        with open(INDEX_HTML, 'r') as f:
+            html_preview = f.read(500)
+        print(f"✓ HTML preview (first 500 chars):\n{html_preview}\n")
+    
+        with sync_playwright() as p:
+            print("✓ Playwright started")
+    
+            browser = p.chromium.launch(headless=True)
+            print("✓ Chromium browser launched")
+    
+            page = browser.new_page()
+            print("✓ New page created")
+    
+            # Capture all console messages and errors for debugging
+            console_messages = []
+            def handle_console(msg):
+                message = f"[{msg.type.upper()}] {msg.text}"
+                console_messages.append(message)
+                print(f"  Browser console: {message}")
+            page.on("console", handle_console)
+    
+            # Capture page errors
+            page_errors = []
+            def handle_error(error):
+                error_msg = str(error)
+                page_errors.append(error_msg)
+                print(f"  ❌ Page error: {error_msg}")
+            page.on("pageerror", handle_error)
+    
+            # Capture network failures
+            def handle_request_failed(request):
+                print(f"  ❌ Request failed: {request.url} - {request.failure}")
+            page.on("requestfailed", handle_request_failed)
+    
+            # Load the HTML file via HTTP (not file://)
+            url = f"http://localhost:{PORT}/index.html"
+            print(f"Loading {url}")
+            try:
+                response = page.goto(url, wait_until="load", timeout=30000)
+                print(f"✓ Page loaded (status: {response.status if response else 'N/A'})")
+            except Exception as e:
+                print(f"❌ Failed to load page: {e}")
+                httpd.shutdown()
+                os_module.chdir(original_dir)
+                raise
+    
+            # Check page title
+            title = page.title()
+            print(f"✓ Page title: '{title}'")
+    
+            # Check for script tags
+            script_tags = page.locator('script').count()
+            print(f"✓ Found {script_tags} script tags")
+    
+            # Check for d3.js
+>           d3_loaded = page.evaluate("typeof d3 !== 'undefined'")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/playwright/sync_api/_generated.py:16876: in evaluate
+    self._sync(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/page.py:894: in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/frame.py:380: in evaluate
+    result = await self._channel.evaluateExpression(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x7e1984a09a60>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x7e1984b49940>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.evaluate: ReferenceError: d3 is not defined
+E               at eval (eval at evaluate (:370:30), <anonymous>:1:1)
+E               at eval (<anonymous>)
+E               at UtilityScript.evaluate (<anonymous>:370:30)
+E               at UtilityScript.<anonymous> (<anonymous>:1:44)
+
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/utils/zones.py:58: Error
+___________________ ERROR at setup of test_sector_clustering ___________________
+
+    @pytest.fixture(scope="module")
+    def browser_page():
+        """Launch browser and load the visualization with HTTP server."""
+        import http.server
+        import socketserver
+        import threading
+    
+        print("\n" + "="*60)
+        print("BROWSER PAGE FIXTURE - Starting")
+        print("="*60)
+    
+        # Check if index.html exists
+        if not os.path.exists(INDEX_HTML):
+            pytest.fail(f"index.html not found at {INDEX_HTML}")
+    
+        print(f"✓ index.html exists at {INDEX_HTML}")
+    
+        # Check file size
+        file_size = os.path.getsize(INDEX_HTML)
+        print(f"✓ index.html size: {file_size} bytes")
+    
+        # Start a simple HTTP server to serve files (fixes file:// CORS issue)
+        PORT = 8765
+        Handler = http.server.SimpleHTTPRequestHandler
+    
+        # Change to output directory
+        import os as os_module
+        original_dir = os_module.getcwd()
+        os_module.chdir(OUTPUT_DIR)
+    
+        class ReusableTCPServer(socketserver.TCPServer):
+            allow_reuse_address = True
+    
+        httpd = ReusableTCPServer(("", PORT), Handler)
+    
+        # Run server in background thread
+        server_thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        server_thread.start()
+        print(f"✓ HTTP server started on port {PORT}")
+    
+        # Read and display first 500 chars of HTML
+        with open(INDEX_HTML, 'r') as f:
+            html_preview = f.read(500)
+        print(f"✓ HTML preview (first 500 chars):\n{html_preview}\n")
+    
+        with sync_playwright() as p:
+            print("✓ Playwright started")
+    
+            browser = p.chromium.launch(headless=True)
+            print("✓ Chromium browser launched")
+    
+            page = browser.new_page()
+            print("✓ New page created")
+    
+            # Capture all console messages and errors for debugging
+            console_messages = []
+            def handle_console(msg):
+                message = f"[{msg.type.upper()}] {msg.text}"
+                console_messages.append(message)
+                print(f"  Browser console: {message}")
+            page.on("console", handle_console)
+    
+            # Capture page errors
+            page_errors = []
+            def handle_error(error):
+                error_msg = str(error)
+                page_errors.append(error_msg)
+                print(f"  ❌ Page error: {error_msg}")
+            page.on("pageerror", handle_error)
+    
+            # Capture network failures
+            def handle_request_failed(request):
+                print(f"  ❌ Request failed: {request.url} - {request.failure}")
+            page.on("requestfailed", handle_request_failed)
+    
+            # Load the HTML file via HTTP (not file://)
+            url = f"http://localhost:{PORT}/index.html"
+            print(f"Loading {url}")
+            try:
+                response = page.goto(url, wait_until="load", timeout=30000)
+                print(f"✓ Page loaded (status: {response.status if response else 'N/A'})")
+            except Exception as e:
+                print(f"❌ Failed to load page: {e}")
+                httpd.shutdown()
+                os_module.chdir(original_dir)
+                raise
+    
+            # Check page title
+            title = page.title()
+            print(f"✓ Page title: '{title}'")
+    
+            # Check for script tags
+            script_tags = page.locator('script').count()
+            print(f"✓ Found {script_tags} script tags")
+    
+            # Check for d3.js
+>           d3_loaded = page.evaluate("typeof d3 !== 'undefined'")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/playwright/sync_api/_generated.py:16876: in evaluate
+    self._sync(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/page.py:894: in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/frame.py:380: in evaluate
+    result = await self._channel.evaluateExpression(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x7e1984a09a60>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x7e1984b49940>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.evaluate: ReferenceError: d3 is not defined
+E               at eval (eval at evaluate (:370:30), <anonymous>:1:1)
+E               at eval (<anonymous>)
+E               at UtilityScript.evaluate (<anonymous>:370:30)
+E               at UtilityScript.<anonymous> (<anonymous>:1:44)
+
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/utils/zones.py:58: Error
+__________________ ERROR at setup of test_legend_completeness __________________
+
+    @pytest.fixture(scope="module")
+    def browser_page():
+        """Launch browser and load the visualization with HTTP server."""
+        import http.server
+        import socketserver
+        import threading
+    
+        print("\n" + "="*60)
+        print("BROWSER PAGE FIXTURE - Starting")
+        print("="*60)
+    
+        # Check if index.html exists
+        if not os.path.exists(INDEX_HTML):
+            pytest.fail(f"index.html not found at {INDEX_HTML}")
+    
+        print(f"✓ index.html exists at {INDEX_HTML}")
+    
+        # Check file size
+        file_size = os.path.getsize(INDEX_HTML)
+        print(f"✓ index.html size: {file_size} bytes")
+    
+        # Start a simple HTTP server to serve files (fixes file:// CORS issue)
+        PORT = 8765
+        Handler = http.server.SimpleHTTPRequestHandler
+    
+        # Change to output directory
+        import os as os_module
+        original_dir = os_module.getcwd()
+        os_module.chdir(OUTPUT_DIR)
+    
+        class ReusableTCPServer(socketserver.TCPServer):
+            allow_reuse_address = True
+    
+        httpd = ReusableTCPServer(("", PORT), Handler)
+    
+        # Run server in background thread
+        server_thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        server_thread.start()
+        print(f"✓ HTTP server started on port {PORT}")
+    
+        # Read and display first 500 chars of HTML
+        with open(INDEX_HTML, 'r') as f:
+            html_preview = f.read(500)
+        print(f"✓ HTML preview (first 500 chars):\n{html_preview}\n")
+    
+        with sync_playwright() as p:
+            print("✓ Playwright started")
+    
+            browser = p.chromium.launch(headless=True)
+            print("✓ Chromium browser launched")
+    
+            page = browser.new_page()
+            print("✓ New page created")
+    
+            # Capture all console messages and errors for debugging
+            console_messages = []
+            def handle_console(msg):
+                message = f"[{msg.type.upper()}] {msg.text}"
+                console_messages.append(message)
+                print(f"  Browser console: {message}")
+            page.on("console", handle_console)
+    
+            # Capture page errors
+            page_errors = []
+            def handle_error(error):
+                error_msg = str(error)
+                page_errors.append(error_msg)
+                print(f"  ❌ Page error: {error_msg}")
+            page.on("pageerror", handle_error)
+    
+            # Capture network failures
+            def handle_request_failed(request):
+                print(f"  ❌ Request failed: {request.url} - {request.failure}")
+            page.on("requestfailed", handle_request_failed)
+    
+            # Load the HTML file via HTTP (not file://)
+            url = f"http://localhost:{PORT}/index.html"
+            print(f"Loading {url}")
+            try:
+                response = page.goto(url, wait_until="load", timeout=30000)
+                print(f"✓ Page loaded (status: {response.status if response else 'N/A'})")
+            except Exception as e:
+                print(f"❌ Failed to load page: {e}")
+                httpd.shutdown()
+                os_module.chdir(original_dir)
+                raise
+    
+            # Check page title
+            title = page.title()
+            print(f"✓ Page title: '{title}'")
+    
+            # Check for script tags
+            script_tags = page.locator('script').count()
+            print(f"✓ Found {script_tags} script tags")
+    
+            # Check for d3.js
+>           d3_loaded = page.evaluate("typeof d3 !== 'undefined'")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/playwright/sync_api/_generated.py:16876: in evaluate
+    self._sync(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/page.py:894: in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/frame.py:380: in evaluate
+    result = await self._channel.evaluateExpression(
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x7e1984a09a60>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x7e1984b49940>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.evaluate: ReferenceError: d3 is not defined
+E               at eval (eval at evaluate (:370:30), <anonymous>:1:1)
+E               at eval (<anonymous>)
+E               at UtilityScript.evaluate (<anonymous>:370:30)
+E               at UtilityScript.<anonymous> (<anonymous>:1:44)
+
+/usr/local/lib/python3.12/dist-packages/playwright/_impl/utils/zones.py:58: Error
+==================================== PASSES ====================================
+____________________________ test_0_diagnostic_info ____________________________
+----------------------------- Captured stdout call -----------------------------
+
+============================================================
+DIAGNOSTIC TEST - Environment Check
+============================================================
+Python version: 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+✓ Playwright imported successfully
+✓ Chromium browser can be launched
+✓ New page can be created
+✓ Simple HTML renders correctly: 'Test'
+✓ Browser closed successfully
+
+Output directory: /root/output
+Index HTML: /root/output/index.html
+Exists: True
+Size: 4185 bytes
+============================================================
+
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_0_diagnostic_info
+PASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/index.html-index.html]
+PASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/js/d3.v6.min.js-D3.js v6 library]
+PASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/js/visualization.js-custom visualization.js]
+PASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/css/style.css-style.css]
+PASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/data/stock-descriptions.json-stock-descriptions.json]
+PASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/data/indiv-stock-indiv-stock/ directory]
+PASSED ../tests/test_outputs.py::test_data_integrity
+ERROR ../tests/test_outputs.py::test_bubble_chart_rendering - playwright._imp...
+ERROR ../tests/test_outputs.py::test_data_table - playwright._impl._errors.Er...
+ERROR ../tests/test_outputs.py::test_tooltips_non_etf_and_etf - playwright._i...
+ERROR ../tests/test_outputs.py::test_interactive_linking - playwright._impl._...
+ERROR ../tests/test_outputs.py::test_market_cap_formatting - playwright._impl...
+ERROR ../tests/test_outputs.py::test_sector_clustering - playwright._impl._er...
+ERROR ../tests/test_outputs.py::test_legend_completeness - playwright._impl._...
+========================= 8 passed, 7 errors in 3.70s ==========================
