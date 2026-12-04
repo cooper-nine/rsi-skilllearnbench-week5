@@ -315,6 +315,11 @@ def run_llm_pilot(directory, request):
             "Avoid regex that tries to match whole JavaScript functions because template strings "
             "contain braces. Keep ticker labels from intercepting circle hover, and make the "
             "tooltip selectable as .tooltip while preserving its existing ID and styles. "
+            "Edit index.html so the actual tooltip div has both id=tooltip and class=tooltip. "
+            "A CSS selector alone cannot add the class to the DOM. Keep tooltip CSS and HTML in sync. "
+            "On non-ETF hover, add a visible class to the tooltip element; clear that class on "
+            "mouseout and ETF hover. Keep opacity in sync with the class. Hovering the ticker text "
+            "on a bubble must behave like hovering the same bubble. Use existing handlers and data. "
             "The original task follows for reference:\n" + task
         )
     write(directory / "planning-input.json", {"rule": rule, "task": task,

@@ -1,0 +1,591 @@
+Get:1 https://mirrors.aliyun.com/ubuntu noble InRelease [256 kB]
+Get:2 https://mirrors.aliyun.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 https://mirrors.aliyun.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 https://mirrors.aliyun.com/ubuntu noble-security InRelease [126 kB]
+Get:5 https://mirrors.aliyun.com/ubuntu noble-updates/main amd64 Packages [1866 kB]
+Get:6 https://mirrors.aliyun.com/ubuntu noble-updates/restricted amd64 Packages [2480 kB]
+Get:7 https://mirrors.aliyun.com/ubuntu noble-updates/multiverse amd64 Packages [74.6 kB]
+Get:8 https://mirrors.aliyun.com/ubuntu noble-updates/universe amd64 Packages [2198 kB]
+Get:9 https://mirrors.aliyun.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+Get:10 https://mirrors.aliyun.com/ubuntu noble-security/main amd64 Packages [1556 kB]
+Get:11 https://mirrors.aliyun.com/ubuntu noble-security/restricted amd64 Packages [2369 kB]
+Get:12 https://mirrors.aliyun.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+Get:13 https://mirrors.aliyun.com/ubuntu noble-security/universe amd64 Packages [1594 kB]
+Fetched 12.6 MB in 19s (662 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following NEW packages will be installed:
+  curl
+0 upgraded, 1 newly installed, 0 to remove and 79 not upgraded.
+Need to get 226 kB of archives.
+After this operation, 537 kB of additional disk space will be used.
+Get:1 https://mirrors.aliyun.com/ubuntu noble-updates/main amd64 curl amd64 8.5.0-2ubuntu10.16 [226 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 226 kB in 0s (517 kB/s)
+Selecting previously unselected package curl.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 56356 files and directories currently installed.)
+Preparing to unpack .../curl_8.5.0-2ubuntu10.16_amd64.deb ...
+Unpacking curl (8.5.0-2ubuntu10.16) ...
+Setting up curl (8.5.0-2ubuntu10.16) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to astral.sh:443 
+Evaluating Excel formulas with gnumeric...
+Formula evaluation complete.
+Downloading pygments (1.2MiB)
+ Downloading pygments
+Installed 8 packages in 7ms
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.7.0 -- /root/.cache/uv/archive-v0/7PvPzS2FA9uDUaG2H0fmu/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 25 items
+
+../tests/test_outputs.py::TestFileExists::test_excel_file_exists PASSED  [  4%]
+../tests/test_outputs.py::TestFileExists::test_excel_file_readable PASSED [  8%]
+../tests/test_outputs.py::TestFileExists::test_sheet_structure PASSED    [ 12%]
+../tests/test_outputs.py::TestStep1LookupFormulas::test_exports_have_data PASSED [ 16%]
+../tests/test_outputs.py::TestStep1LookupFormulas::test_imports_have_data PASSED [ 20%]
+../tests/test_outputs.py::TestStep1DataValues::test_exports_values FAILED [ 24%]
+../tests/test_outputs.py::TestStep1DataValues::test_imports_values FAILED [ 28%]
+../tests/test_outputs.py::TestStep2NetExportsCalculation::test_net_exports_pct_have_data PASSED [ 32%]
+../tests/test_outputs.py::TestStep2NetExportsCalculation::test_net_exports_pct_values FAILED [ 36%]
+../tests/test_outputs.py::TestStep2Statistics::test_statistics_have_data PASSED [ 40%]
+../tests/test_outputs.py::TestStep2Statistics::test_min_values FAILED    [ 44%]
+../tests/test_outputs.py::TestStep2Statistics::test_max_values FAILED    [ 48%]
+../tests/test_outputs.py::TestStep2Statistics::test_median_values FAILED [ 52%]
+../tests/test_outputs.py::TestStep2Statistics::test_mean_values FAILED   [ 56%]
+../tests/test_outputs.py::TestStep2Statistics::test_percentile_values FAILED [ 60%]
+../tests/test_outputs.py::TestStep3WeightedMean::test_weighted_mean_has_data PASSED [ 64%]
+../tests/test_outputs.py::TestStep3WeightedMean::test_weighted_mean_values_reasonable FAILED [ 68%]
+../tests/test_outputs.py::TestStep3WeightedMean::test_weighted_mean_values FAILED [ 72%]
+../tests/test_outputs.py::TestNoExcelErrors::test_no_formula_errors FAILED [ 76%]
+../tests/test_outputs.py::TestSheetStructure::test_no_extra_sheets_added PASSED [ 80%]
+../tests/test_outputs.py::TestSheetStructure::test_required_sheets_exist PASSED [ 84%]
+../tests/test_outputs.py::TestFormattingPreserved::test_task_sheet_column_widths PASSED [ 88%]
+../tests/test_outputs.py::TestFormattingPreserved::test_data_sheet_column_widths PASSED [ 92%]
+../tests/test_outputs.py::TestNoMacros::test_no_vba_macros PASSED        [ 96%]
+../tests/test_outputs.py::TestNoMacros::test_file_extension_xlsx PASSED  [100%]
+
+=================================== FAILURES ===================================
+___________________ TestStep1DataValues.test_exports_values ____________________
+
+self = <test_outputs.TestStep1DataValues object at 0x772a3f15f050>
+
+    def test_exports_values(self):
+        """Verify exports data values match expected."""
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+    
+        errors = []
+        for row, expected in EXPECTED_EXPORTS.items():
+            for col_idx, col in enumerate(COLUMNS):
+                cell = f"{col}{row}"
+                actual = cell_value(ws, cell)
+                exp = expected[col_idx]
+                if actual is None or actual == "" or not isinstance(actual, (int, float)) or abs(actual - exp) > TOLERANCE:
+                    errors.append(f"{cell}: expected {exp}, got {actual}")
+    
+        wb.close()
+>       assert len(errors) == 0, "Exports value mismatches:\n" + "\n".join(errors)
+E       AssertionError: Exports value mismatches:
+E         H12: expected 421.4, got 28.31
+E         I12: expected 419.5, got 26.38
+E         J12: expected 358.0, got 24.12
+E         K12: expected 432.6, got 28.67
+E         L12: expected 519.7, got 34.61
+E         M12: expected 560.6, got 33.07
+E         H13: expected 31.4, got 63.26
+E         I13: expected 30.9, got 56.69
+E         J13: expected 26.1, got 43.93
+E         K13: expected 36.6, got 47.0
+E         L13: expected 46.7, got 56.13
+E         M13: expected 41.1, got 63.23
+E         H14: expected 79.7, got 65.81
+E         I14: expected 74.5, got 66.77
+E         J14: expected 50.1, got 59.06
+E         K14: expected 80.3, got 61.2
+E         L14: expected 111.4, got 74.35
+E         M14: expected 97.8, got 68.52
+E         H15: expected 102.6, got 35.6
+E         I15: expected 92.1, got 32.57
+E         J15: expected 70.9, got 33.83
+E         K15: expected 105.6, got 36.85
+E         L15: expected 161.3, got 44.38
+E         M15: expected 127.0, got 45.2
+E         H16: expected 46.3, got 218.94
+E         I16: expected 43.6, got 232.12
+E         J16: expected 35.7, got 190.38
+E         K16: expected 46.1, got 240.02
+E         L16: expected 66.8, got 288.61
+E         M16: expected 60.9, got 331.56
+E         H17: expected 329.8, got 0
+E         I17: expected 303.0, got 0
+E         J17: expected 191.1, got 0
+E         K17: expected 322.1, got 0
+E         L17: expected 498.4, got 0
+E         M17: expected 418.9, got 0
+E       assert 36 == 0
+E        +  where 36 = len(['H12: expected 421.4, got 28.31', 'I12: expected 419.5, got 26.38', 'J12: expected 358.0, got 24.12', 'K12: expected 432.6, got 28.67', 'L12: expected 519.7, got 34.61', 'M12: expected 560.6, got 33.07', ...])
+
+/tests/test_outputs.py:297: AssertionError
+___________________ TestStep1DataValues.test_imports_values ____________________
+
+self = <test_outputs.TestStep1DataValues object at 0x772a3eefac30>
+
+    def test_imports_values(self):
+        """Verify imports data values match expected."""
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+    
+        errors = []
+        for row, expected in EXPECTED_IMPORTS.items():
+            for col_idx, col in enumerate(COLUMNS):
+                cell = f"{col}{row}"
+                actual = cell_value(ws, cell)
+                exp = expected[col_idx]
+                if actual is None or actual == "" or not isinstance(actual, (int, float)) or abs(actual - exp) > TOLERANCE:
+                    errors.append(f"{cell}: expected {exp}, got {actual}")
+    
+        wb.close()
+>       assert len(errors) == 0, "Imports value mismatches:\n" + "\n".join(errors)
+E       AssertionError: Imports value mismatches:
+E         H19: expected 332.8, got 2018.0
+E         I19: expected 333.8, got 2019.0
+E         J19: expected 279.7, got 2020.0
+E         K19: expected 326.0, got 2021.0
+E         L19: expected 393.0, got 2022.0
+E         M19: expected 439.6, got 2023.0
+E         H20: expected 28.3, got 11.752850702731376
+E         I20: expected 26.4, got 11.37368400090278
+E         J20: expected 24.1, got 12.277125248945413
+E         K20: expected 28.7, got 14.047298900577395
+E         L20: expected 34.6, got 13.88219310163475
+E         M20: expected 33.1, got 12.099427074480321
+E         H21: expected 63.3, got 5.111446287916877
+E         I21: expected 56.7, got 7.955338450802516
+E         J21: expected 43.9, got 4.0191006764822905
+E         K21: expected 47.0, got 12.18989280245023
+E         L21: expected 56.1, got 14.837598425196852
+E         M21: expected 63.2, got 10.790396547073104
+E         H22: expected 65.8, got 11.51209959434886
+E         I22: expected 66.8, got 13.555962183592559
+E         J22: expected 59.1, got 6.601466992665038
+E         K22: expected 61.2, got 26.158680282796542
+E         L22: expected 74.4, got 32.97910447761194
+E         M22: expected 68.5, got 21.472925981122707
+E         H23: expected 35.6, got 21.8269287877888
+E         I23: expected 32.6, got 15.917390756831635
+E         J23: expected 33.8, got 9.131471651665516
+E         K23: expected 36.9, got 26.596701649175408
+E         L23: expected 44.4, got 36.90329698306955
+E         M23: expected 45.2, got 29.920736384556378
+E         H24: expected 218.9, got 13.085937499999996
+E         I24: expected 232.1, got 14.424592748292165
+E         J24: expected 190.4, got 2.6754890678941305
+E         K24: expected 240.0, got 11.162005785920922
+E         L24: expected 288.6, got 20.151133501259444
+E         M24: expected 331.6, got 14.757190004714754
+E       assert 36 == 0
+E        +  where 36 = len(['H19: expected 332.8, got 2018.0', 'I19: expected 333.8, got 2019.0', 'J19: expected 279.7, got 2020.0', 'K19: expected 326.0, got 2021.0', 'L19: expected 393.0, got 2022.0', 'M19: expected 439.6, got 2023.0', ...])
+
+/tests/test_outputs.py:314: AssertionError
+__________ TestStep2NetExportsCalculation.test_net_exports_pct_values __________
+
+self = <test_outputs.TestStep2NetExportsCalculation object at 0x772a3ec8e360>
+
+    def test_net_exports_pct_values(self):
+        """Verify net exports % values are calculated correctly."""
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+    
+        errors = []
+        for row, expected in EXPECTED_NET_EXPORTS_PCT.items():
+            for col_idx, col in enumerate(COLUMNS):
+                cell = f"{col}{row}"
+                actual = cell_value(ws, cell)
+                exp = expected[col_idx]
+                if actual is None or actual == "" or not isinstance(actual, (int, float)) or abs(actual - exp) > TOLERANCE:
+                    errors.append(f"{cell}: expected {exp}, got {actual}")
+    
+        wb.close()
+>       assert len(errors) == 0, "Net exports % mismatches:\n" + "\n".join(errors)
+E       AssertionError: Net exports % mismatches:
+E         H28: expected 11.8, got 2182.7
+E         I28: expected 11.4, got 1591.7
+E         J28: expected 12.3, got 1227.7
+E         K28: expected 14.0, got 2659.7
+E         L28: expected 13.9, got 3690.3
+E         M28: expected 12.1, got 2992.1
+E         H29: expected 5.1, got 1241.9
+E         I29: expected 8.0, got 1340.2
+E         J29: expected 4.0, got 531.0
+E         K29: expected 12.2, got 1432.2
+E         L29: expected 14.8, got 2340.2
+E         M29: expected 10.8, got 1342.8
+E         H30: expected 11.5, got 1391.5
+E         I30: expected 13.6, got 1274.6
+E         J30: expected 6.6, got 581.4
+E         K30: expected 26.2, got 1745.8
+E         L30: expected 33.0, got 2423.5
+E         M30: expected 21.5, got 1678.0
+E         H31: expected 21.8, got #NAME?
+E         I31: expected 15.9, got #NAME?
+E         J31: expected 9.1, got #NAME?
+E         K31: expected 26.6, got #NAME?
+E         L31: expected 36.9, got #NAME?
+E         M31: expected 29.9, got #NAME?
+E         H32: expected 13.1, got #NAME?
+E         I32: expected 14.4, got #NAME?
+E         J32: expected 2.7, got #NAME?
+E         K32: expected 11.2, got #NAME?
+E         L32: expected 20.2, got #NAME?
+E         M32: expected 14.8, got #NAME?
+E         H33: expected 20.2, got 0
+E         I33: expected 13.2, got 0
+E         K33: expected 14.6, got 0
+E         L33: expected 26.7, got 0
+E         M33: expected 11.6, got 0
+E       assert 35 == 0
+E        +  where 35 = len(['H28: expected 11.8, got 2182.7', 'I28: expected 11.4, got 1591.7', 'J28: expected 12.3, got 1227.7', 'K28: expected 14.0, got 2659.7', 'L28: expected 13.9, got 3690.3', 'M28: expected 12.1, got 2992.1', ...])
+
+/tests/test_outputs.py:351: AssertionError
+_____________________ TestStep2Statistics.test_min_values ______________________
+
+self = <test_outputs.TestStep2Statistics object at 0x772a3ec8cc80>
+
+    def test_min_values(self):
+        """Verify MIN calculation values."""
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+    
+        errors = []
+        expected = EXPECTED_STATS[35]
+        for col_idx, col in enumerate(COLUMNS):
+            cell = f"{col}35"
+            actual = cell_value(ws, cell)
+            exp = expected[col_idx]
+            if actual is None or actual == "" or not isinstance(actual, (int, float)) or abs(actual - exp) > TOLERANCE:
+                errors.append(f"{cell}: expected {exp}, got {actual}")
+    
+        wb.close()
+>       assert len(errors) == 0, "MIN value mismatches:\n" + "\n".join(errors)
+E       AssertionError: MIN value mismatches:
+E         H35: expected 5.1, got 15.175952661643521
+E         I35: expected 8.0, got 12.56988298798334
+E         J35: expected 0.2, got 7.405831340151726
+E         K35: expected 11.2, got 16.079116490921567
+E         L35: expected 13.9, got 22.355975549717463
+E         M35: expected 10.8, got 14.212392398256513
+E       assert 6 == 0
+E        +  where 6 = len(['H35: expected 5.1, got 15.175952661643521', 'I35: expected 8.0, got 12.56988298798334', 'J35: expected 0.2, got 7.405831340151726', 'K35: expected 11.2, got 16.079116490921567', 'L35: expected 13.9, got 22.355975549717463', 'M35: expected 10.8, got 14.212392398256513'])
+
+/tests/test_outputs.py:388: AssertionError
+_____________________ TestStep2Statistics.test_max_values ______________________
+
+self = <test_outputs.TestStep2Statistics object at 0x772a3f131d00>
+
+    def test_max_values(self):
+        """Verify MAX calculation values."""
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+    
+        errors = []
+        expected = EXPECTED_STATS[36]
+        for col_idx, col in enumerate(COLUMNS):
+            cell = f"{col}36"
+            actual = cell_value(ws, cell)
+            exp = expected[col_idx]
+            if actual is None or actual == "" or not isinstance(actual, (int, float)) or abs(actual - exp) > TOLERANCE:
+                errors.append(f"{cell}: expected {exp}, got {actual}")
+    
+        wb.close()
+>       assert len(errors) == 0, "MAX value mismatches:\n" + "\n".join(errors)
+E       AssertionError: MAX value mismatches:
+E         H36: expected 21.8, got 0
+E         I36: expected 15.9, got 0
+E         J36: expected 12.3, got 0
+E         K36: expected 26.6, got 0
+E         L36: expected 36.9, got 0
+E         M36: expected 29.9, got 0
+E       assert 6 == 0
+E        +  where 6 = len(['H36: expected 21.8, got 0', 'I36: expected 15.9, got 0', 'J36: expected 12.3, got 0', 'K36: expected 26.6, got 0', 'L36: expected 36.9, got 0', 'M36: expected 29.9, got 0'])
+
+/tests/test_outputs.py:405: AssertionError
+____________________ TestStep2Statistics.test_median_values ____________________
+
+self = <test_outputs.TestStep2Statistics object at 0x772a3f1581a0>
+
+    def test_median_values(self):
+        """Verify MEDIAN calculation values."""
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+    
+        errors = []
+        expected = EXPECTED_STATS[37]
+        for col_idx, col in enumerate(COLUMNS):
+            cell = f"{col}37"
+            actual = cell_value(ws, cell)
+            exp = expected[col_idx]
+            if actual is None or actual == "" or not isinstance(actual, (int, float)) or abs(actual - exp) > TOLERANCE:
+                errors.append(f"{cell}: expected {exp}, got {actual}")
+    
+        wb.close()
+>       assert len(errors) == 0, "MEDIAN value mismatches:\n" + "\n".join(errors)
+E       AssertionError: MEDIAN value mismatches:
+E         H37: expected 12.5, got 0
+E         I37: expected 13.4, got 0
+E         J37: expected 5.3, got 0
+E         K37: expected 14.3, got 0
+E         L37: expected 23.5, got 0
+E         M37: expected 13.5, got 0
+E       assert 6 == 0
+E        +  where 6 = len(['H37: expected 12.5, got 0', 'I37: expected 13.4, got 0', 'J37: expected 5.3, got 0', 'K37: expected 14.3, got 0', 'L37: expected 23.5, got 0', 'M37: expected 13.5, got 0'])
+
+/tests/test_outputs.py:422: AssertionError
+_____________________ TestStep2Statistics.test_mean_values _____________________
+
+self = <test_outputs.TestStep2Statistics object at 0x772a3e399730>
+
+    def test_mean_values(self):
+        """Verify AVERAGE calculation values."""
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+    
+        errors = []
+        expected = EXPECTED_STATS[38]
+        for col_idx, col in enumerate(COLUMNS):
+            cell = f"{col}38"
+            actual = cell_value(ws, cell)
+            exp = expected[col_idx]
+            if actual is None or actual == "" or not isinstance(actual, (int, float)) or abs(actual - exp) > TOLERANCE:
+                errors.append(f"{cell}: expected {exp}, got {actual}")
+    
+        wb.close()
+>       assert len(errors) == 0, "MEAN value mismatches:\n" + "\n".join(errors)
+E       AssertionError: MEAN value mismatches:
+E         H38: expected 13.9, got 0
+E         I38: expected 12.8, got 0
+E         J38: expected 5.8, got 0
+E         K38: expected 17.5, got 0
+E         L38: expected 24.2, got 0
+E         M38: expected 16.8, got 0
+E       assert 6 == 0
+E        +  where 6 = len(['H38: expected 13.9, got 0', 'I38: expected 12.8, got 0', 'J38: expected 5.8, got 0', 'K38: expected 17.5, got 0', 'L38: expected 24.2, got 0', 'M38: expected 16.8, got 0'])
+
+/tests/test_outputs.py:439: AssertionError
+__________________ TestStep2Statistics.test_percentile_values __________________
+
+self = <test_outputs.TestStep2Statistics object at 0x772a3e399ca0>
+
+    def test_percentile_values(self):
+        """Verify PERCENTILE calculation values (25th and 75th)."""
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+    
+        errors = []
+        expected_25 = EXPECTED_STATS[39]
+        for col_idx, col in enumerate(COLUMNS):
+            cell = f"{col}39"
+            actual = cell_value(ws, cell)
+            exp = expected_25[col_idx]
+            if actual is None or actual == "" or not isinstance(actual, (int, float)) or abs(actual - exp) > TOLERANCE:
+                errors.append(f"{cell} (25th): expected {exp}, got {actual}")
+    
+        expected_75 = EXPECTED_STATS[40]
+        for col_idx, col in enumerate(COLUMNS):
+            cell = f"{col}40"
+            actual = cell_value(ws, cell)
+            exp = expected_75[col_idx]
+            if actual is None or actual == "" or not isinstance(actual, (int, float)) or abs(actual - exp) > TOLERANCE:
+                errors.append(f"{cell} (75th): expected {exp}, got {actual}")
+    
+        wb.close()
+>       assert len(errors) == 0, "PERCENTILE value mismatches:\n" + "\n".join(errors)
+E       AssertionError: PERCENTILE value mismatches:
+E         H39 (25th): expected 11.6, got 0
+E         I39 (25th): expected 11.9, got 0
+E         J39 (25th): expected 3.0, got 0
+E         K39 (25th): expected 12.7, got 0
+E         L39 (25th): expected 16.2, got 0
+E         M39 (25th): expected 11.7, got 0
+E         H40 (75th): expected 18.4, got 0
+E         I40 (75th): expected 14.2, got 0
+E         J40 (75th): expected 8.5, got 0
+E         K40 (75th): expected 23.3, got 0
+E         L40 (75th): expected 31.4, got 0
+E         M40 (75th): expected 19.8, got 0
+E       assert 12 == 0
+E        +  where 12 = len(['H39 (25th): expected 11.6, got 0', 'I39 (25th): expected 11.9, got 0', 'J39 (25th): expected 3.0, got 0', 'K39 (25th): expected 12.7, got 0', 'L39 (25th): expected 16.2, got 0', 'M39 (25th): expected 11.7, got 0', ...])
+
+/tests/test_outputs.py:464: AssertionError
+__________ TestStep3WeightedMean.test_weighted_mean_values_reasonable __________
+
+self = <test_outputs.TestStep3WeightedMean object at 0x772a3e39a0f0>
+
+    def test_weighted_mean_values_reasonable(self):
+        """Verify weighted mean values are numeric and in expected range."""
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+    
+        errors = []
+        for _col_idx, col in enumerate(COLUMNS):
+            cell = f"{col}43"
+            actual = cell_value(ws, cell)
+    
+            if actual is None or actual == "" or not isinstance(actual, (int, float)):
+                errors.append(f"{cell}: expected numeric value, got {actual}")
+            elif actual == 0:
+                errors.append(f"{cell}: value should not be zero")
+    
+        wb.close()
+>       assert len(errors) == 0, "Weighted mean issues:\n" + "\n".join(errors)
+E       AssertionError: Weighted mean issues:
+E         H43: value should not be zero
+E         I43: value should not be zero
+E         J43: value should not be zero
+E         K43: value should not be zero
+E         L43: value should not be zero
+E         M43: value should not be zero
+E       assert 6 == 0
+E        +  where 6 = len(['H43: value should not be zero', 'I43: value should not be zero', 'J43: value should not be zero', 'K43: value should not be zero', 'L43: value should not be zero', 'M43: value should not be zero'])
+
+/tests/test_outputs.py:501: AssertionError
+_______________ TestStep3WeightedMean.test_weighted_mean_values ________________
+
+self = <test_outputs.TestStep3WeightedMean object at 0x772a3ec8f980>
+
+    def test_weighted_mean_values(self):
+        """Verify weighted mean values match expected."""
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+    
+        errors = []
+        for col_idx, col in enumerate(COLUMNS):
+            cell = f"{col}43"
+            actual = cell_value(ws, cell)
+            exp = EXPECTED_WEIGHTED_MEAN[col_idx]
+            if actual is None or actual == "" or not isinstance(actual, (int, float)) or abs(actual - exp) > TOLERANCE:
+                errors.append(f"{cell}: expected {exp}, got {actual}")
+    
+        wb.close()
+>       assert len(errors) == 0, "Weighted mean value mismatches:\n" + "\n".join(errors)
+E       AssertionError: Weighted mean value mismatches:
+E         H43: expected 15.2, got 0
+E         I43: expected 12.6, got 0
+E         J43: expected 7.4, got 0
+E         K43: expected 16.1, got 0
+E         L43: expected 22.4, got 0
+E         M43: expected 14.2, got 0
+E       assert 6 == 0
+E        +  where 6 = len(['H43: expected 15.2, got 0', 'I43: expected 12.6, got 0', 'J43: expected 7.4, got 0', 'K43: expected 16.1, got 0', 'L43: expected 22.4, got 0', 'M43: expected 14.2, got 0'])
+
+/tests/test_outputs.py:517: AssertionError
+___________________ TestNoExcelErrors.test_no_formula_errors ___________________
+
+self = <test_outputs.TestNoExcelErrors object at 0x772a3eb25490>
+
+    def test_no_formula_errors(self):
+        """Verify no #VALUE!, #REF!, #NAME?, etc. errors in calculated cells."""
+        csv_data = load_csv_data()
+    
+        excel_errors = ["#VALUE!", "#DIV/0!", "#REF!", "#NAME?", "#NULL!", "#NUM!", "#N/A"]
+        error_cells = []
+    
+        # Check all relevant ranges
+        ranges_to_check = [
+            (12, 18),  # Exports
+            (19, 25),  # Imports
+            (28, 34),  # Net exports %
+            (35, 41),  # Statistics
+            (43, 44),  # Weighted mean
+        ]
+    
+        for start_row, end_row in ranges_to_check:
+            for row in range(start_row, end_row):
+                for col in COLUMNS:
+                    cell = f"{col}{row}"
+                    val = csv_data.get(cell)
+                    if val is not None and isinstance(val, str):
+                        for err in excel_errors:
+                            if err in str(val):
+                                error_cells.append(f"{cell}: {val}")
+                                break
+    
+        # Also check xlsx
+        wb = get_workbook()
+        ws = get_task_sheet(wb)
+        for start_row, end_row in ranges_to_check:
+            for row in range(start_row, end_row):
+                for col in COLUMNS:
+                    cell = f"{col}{row}"
+                    val = ws[cell].value
+                    if val is not None and isinstance(val, str):
+                        for err in excel_errors:
+                            if err in str(val):
+                                if f"{cell}:" not in str(error_cells):
+                                    error_cells.append(f"{cell}: {val}")
+                                break
+        wb.close()
+    
+>       assert len(error_cells) == 0, "Excel errors found:\n" + "\n".join(error_cells)
+E       AssertionError: Excel errors found:
+E         H31: #NAME?
+E         I31: #NAME?
+E         J31: #NAME?
+E         K31: #NAME?
+E         L31: #NAME?
+E         M31: #NAME?
+E         H32: #NAME?
+E         I32: #NAME?
+E         J32: #NAME?
+E         K32: #NAME?
+E         L32: #NAME?
+E         M32: #NAME?
+E       assert 12 == 0
+E        +  where 12 = len(['H31: #NAME?', 'I31: #NAME?', 'J31: #NAME?', 'K31: #NAME?', 'L31: #NAME?', 'M31: #NAME?', ...])
+
+/tests/test_outputs.py:566: AssertionError
+==================================== PASSES ====================================
+_____________________ TestFileExists.test_sheet_structure ______________________
+----------------------------- Captured stdout call -----------------------------
+
+Available sheets: ['Task', 'Data']
+Task sheet: Task
+CSV file: /root/sheet.csv.0
+CSV data entries: 455
+
+Sample CSV values:
+  H12: 28.31
+  H28: 2182.7
+  H35: 15.175952661643521
+  H43: None
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestFileExists::test_excel_file_exists
+PASSED ../tests/test_outputs.py::TestFileExists::test_excel_file_readable
+PASSED ../tests/test_outputs.py::TestFileExists::test_sheet_structure
+PASSED ../tests/test_outputs.py::TestStep1LookupFormulas::test_exports_have_data
+PASSED ../tests/test_outputs.py::TestStep1LookupFormulas::test_imports_have_data
+PASSED ../tests/test_outputs.py::TestStep2NetExportsCalculation::test_net_exports_pct_have_data
+PASSED ../tests/test_outputs.py::TestStep2Statistics::test_statistics_have_data
+PASSED ../tests/test_outputs.py::TestStep3WeightedMean::test_weighted_mean_has_data
+PASSED ../tests/test_outputs.py::TestSheetStructure::test_no_extra_sheets_added
+PASSED ../tests/test_outputs.py::TestSheetStructure::test_required_sheets_exist
+PASSED ../tests/test_outputs.py::TestFormattingPreserved::test_task_sheet_column_widths
+PASSED ../tests/test_outputs.py::TestFormattingPreserved::test_data_sheet_column_widths
+PASSED ../tests/test_outputs.py::TestNoMacros::test_no_vba_macros
+PASSED ../tests/test_outputs.py::TestNoMacros::test_file_extension_xlsx
+FAILED ../tests/test_outputs.py::TestStep1DataValues::test_exports_values - A...
+FAILED ../tests/test_outputs.py::TestStep1DataValues::test_imports_values - A...
+FAILED ../tests/test_outputs.py::TestStep2NetExportsCalculation::test_net_exports_pct_values
+FAILED ../tests/test_outputs.py::TestStep2Statistics::test_min_values - Asser...
+FAILED ../tests/test_outputs.py::TestStep2Statistics::test_max_values - Asser...
+FAILED ../tests/test_outputs.py::TestStep2Statistics::test_median_values - As...
+FAILED ../tests/test_outputs.py::TestStep2Statistics::test_mean_values - Asse...
+FAILED ../tests/test_outputs.py::TestStep2Statistics::test_percentile_values
+FAILED ../tests/test_outputs.py::TestStep3WeightedMean::test_weighted_mean_values_reasonable
+FAILED ../tests/test_outputs.py::TestStep3WeightedMean::test_weighted_mean_values
+FAILED ../tests/test_outputs.py::TestNoExcelErrors::test_no_formula_errors - ...
+======================== 11 failed, 14 passed in 5.28s =========================

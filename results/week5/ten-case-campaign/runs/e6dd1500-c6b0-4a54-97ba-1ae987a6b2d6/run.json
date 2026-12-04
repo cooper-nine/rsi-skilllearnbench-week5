@@ -1,0 +1,123 @@
+{
+  "task": "stock-data-visualization-4",
+  "platform_run_id": "e6dd1500-c6b0-4a54-97ba-1ae987a6b2d6",
+  "model": "qwen3.5-plus",
+  "checkpoints": [
+    {
+      "stage": "llm_inspect_tooltip_dom",
+      "attempt": 1,
+      "output": {
+        "tooltip_div": {
+          "found": true,
+          "has_id_tooltip": true,
+          "has_class_tooltip": false,
+          "current_classes": "",
+          "needs_class_addition": true
+        },
+        "css_tooltip": {
+          "selector_exists": false,
+          "has_opacity_transition": true
+        },
+        "js_hover_handlers": {
+          "etf_exclusion_implemented": true,
+          "ticker_label_pointer_events_none": true
+        }
+      },
+      "token_usage": {
+        "prompt_tokens": 11315,
+        "completion_tokens": 481,
+        "total_tokens": 11796,
+        "completion_tokens_details": {
+          "text_tokens": 481
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 11315
+        }
+      },
+      "code": "llm_inspect_tooltip_dom-1.py"
+    },
+    {
+      "stage": "llm_patch_html_class",
+      "attempt": 1,
+      "output": {
+        "status": "success",
+        "change_applied": true,
+        "file_path": "/root/output/index.html",
+        "modification": "Replaced '<div id=\"tooltip\"></div>' with '<div id=\"tooltip\" class=\"tooltip\"></div>'"
+      },
+      "token_usage": {
+        "prompt_tokens": 11892,
+        "completion_tokens": 247,
+        "total_tokens": 12139,
+        "completion_tokens_details": {
+          "text_tokens": 247
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 11892
+        }
+      },
+      "code": "llm_patch_html_class-1.py"
+    },
+    {
+      "stage": "llm_refactor_js_hover_logic",
+      "attempt": 1,
+      "output": {
+        "status": "success",
+        "file_path": "/root/output/js/visualization.js",
+        "modifications": [
+          "Updated handleMouseOver to return early if d.is_etf is true",
+          "Updated handleMouseOver to add 'visible' class instead of setting opacity",
+          "Updated handleMouseOut to remove 'visible' class",
+          "Verified ticker labels have pointer-events: none"
+        ]
+      },
+      "token_usage": {
+        "prompt_tokens": 11837,
+        "completion_tokens": 909,
+        "total_tokens": 12746,
+        "completion_tokens_details": {
+          "text_tokens": 909
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 11837
+        }
+      },
+      "code": "llm_refactor_js_hover_logic-1.py"
+    },
+    {
+      "stage": "llm_sync_css_opacity",
+      "attempt": 1,
+      "output": {
+        "status": "success",
+        "file_path": "/root/output/css/style.css",
+        "modifications": [
+          "Confirmed base #tooltip selector sets opacity to 0",
+          "Added/updated .tooltip.visible selector to set opacity to 1",
+          "Verified no conflicting opacity rules exist"
+        ],
+        "artifact_check": {
+          "tooltip_uses_class_based_visibility": true,
+          "etfs_excluded_from_triggering_tooltip": true,
+          "ticker_labels_do_not_intercept_hover_events": true
+        }
+      },
+      "token_usage": {
+        "prompt_tokens": 13207,
+        "completion_tokens": 917,
+        "total_tokens": 14124,
+        "completion_tokens_details": {
+          "text_tokens": 917
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 13207
+        }
+      },
+      "code": "llm_sync_css_opacity-1.py"
+    }
+  ],
+  "source_run": "63cbbe72-fd5e-4e1d-ac64-1683dc3d1bc8",
+  "verifier_exit": 0,
+  "reward": "1",
+  "checks": 16,
+  "passed": true
+}
