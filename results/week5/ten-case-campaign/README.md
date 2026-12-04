@@ -5,7 +5,7 @@
 | earthquake-plate-calculation-5 | 通过（8/8） | [e2153a57-4140-4893-9236-b47994d63c5b](runs/e2153a57-4140-4893-9236-b47994d63c5b/) |
 | financial-analysis-1 | 未通过（1/2） | [a4cef322-1178-46da-bdca-5c07b4dc9b70](runs/a4cef322-1178-46da-bdca-5c07b4dc9b70/) |
 | financial-analysis-3 | 未通过（1/2） | [ec60fd54-30d7-4183-8aca-95e825992ddf](runs/ec60fd54-30d7-4183-8aca-95e825992ddf/) |
-| stock-data-visualization-1 | 执行中断 | [40755d54-77ec-4e9e-92aa-7979d3fa29aa](runs/40755d54-77ec-4e9e-92aa-7979d3fa29aa/) |
+| stock-data-visualization-1 | 未通过（11/15） | [a8f8189f-2702-4822-ad94-5f70f38e9b3e](runs/a8f8189f-2702-4822-ad94-5f70f38e9b3e/) |
 | stock-data-visualization-2 | 未通过（11/15） | [4e16f155-821d-46ea-8796-5d5f98d53f5c](runs/4e16f155-821d-46ea-8796-5d5f98d53f5c/) |
 | stock-data-visualization-3 | 未通过（7/15） | [71172ced-a594-43b6-80a7-edac738a72a0](runs/71172ced-a594-43b6-80a7-edac738a72a0/) |
 | stock-data-visualization-4 | 未通过（15/16） | [63cbbe72-fd5e-4e1d-ac64-1683dc3d1bc8](runs/63cbbe72-fd5e-4e1d-ac64-1683dc3d1bc8/) |

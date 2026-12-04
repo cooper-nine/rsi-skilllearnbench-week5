@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/d3.v6.min.js"></script>
+</head>
+<body>
+    <div id="chart-container">
+        <div id="legend"></div>
+        <div id="tooltip" class="tooltip"></div>
+    </div>
+    <div id="table-container">
+        <h3>Stock Data</h3>
+        <table id="stock-table">
+            <thead>
+                <tr>
+                    <th>Ticker symbol</th>
+                    <th>Full company name</th>
+                    <th>Sector</th>
+                    <th>Market cap</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <script src="js/visualization.js"></script>
+</body>
+</html>
