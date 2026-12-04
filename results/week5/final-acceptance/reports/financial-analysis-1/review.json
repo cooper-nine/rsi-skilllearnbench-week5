@@ -1,0 +1,9 @@
+{
+  "task": "financial-analysis-1",
+  "source_run": "20261125-004055-e951df",
+  "source": "week4-platform-artifact",
+  "verifier_exit": 0,
+  "reward": "1",
+  "checks": 2,
+  "passed": true
+}

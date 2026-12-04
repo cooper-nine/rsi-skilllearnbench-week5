@@ -1,0 +1,249 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "1.0.0",
+    "reportId": "1e05f3a6-8685-45cc-8a1a-a0742672cf65",
+    "timestamp": "2026-12-04T06:46:40.336402+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.2.0"
+        },
+        "summary": {
+            "tests": 16,
+            "passed": 16,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "flaky": 0,
+            "suites": 1,
+            "start": 1796366786839,
+            "stop": 1796366800332,
+            "duration": 13493
+        },
+        "environment": {
+            "osPlatform": "linux",
+            "osRelease": "6.18.33.2-microsoft-standard-WSL2",
+            "osVersion": "#1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026"
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_0_diagnostic_info",
+                "status": "passed",
+                "duration": 504,
+                "start": 1796366786941,
+                "stop": 1796366787446,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/index.html-index.html]",
+                "status": "passed",
+                "duration": 0,
+                "start": 1796366787446,
+                "stop": 1796366787447,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/index.html",
+                    "description": "index.html"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/js/d3.v6.min.js-D3.js v6 library]",
+                "status": "passed",
+                "duration": 0,
+                "start": 1796366787447,
+                "stop": 1796366787447,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/js/d3.v6.min.js",
+                    "description": "D3.js v6 library"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/js/visualization.js-custom visualization.js]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796366787448,
+                "stop": 1796366787448,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/js/visualization.js",
+                    "description": "custom visualization.js"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/css/style.css-style.css]",
+                "status": "passed",
+                "duration": 0,
+                "start": 1796366787448,
+                "stop": 1796366787449,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/css/style.css",
+                    "description": "style.css"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/data/stock-descriptions.csv-stock-descriptions.csv]",
+                "status": "passed",
+                "duration": 0,
+                "start": 1796366787449,
+                "stop": 1796366787450,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/data/stock-descriptions.csv",
+                    "description": "stock-descriptions.csv"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/data/indiv-stock-indiv-stock/ directory]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796366787450,
+                "stop": 1796366787451,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/data/indiv-stock",
+                    "description": "indiv-stock/ directory"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_bubble_chart_rendering",
+                "status": "passed",
+                "duration": 5921,
+                "start": 1796366787451,
+                "stop": 1796366793373,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_data_table",
+                "status": "passed",
+                "duration": 19,
+                "start": 1796366793373,
+                "stop": 1796366793393,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_visualization_uses_only_target_tickers",
+                "status": "passed",
+                "duration": 162,
+                "start": 1796366793394,
+                "stop": 1796366793556,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_tooltips_non_etf_and_etf",
+                "status": "passed",
+                "duration": 2542,
+                "start": 1796366793557,
+                "stop": 1796366796100,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_interactive_linking",
+                "status": "passed",
+                "duration": 596,
+                "start": 1796366796100,
+                "stop": 1796366796696,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_market_cap_formatting",
+                "status": "passed",
+                "duration": 36,
+                "start": 1796366796697,
+                "stop": 1796366796733,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_sector_clustering",
+                "status": "passed",
+                "duration": 3312,
+                "start": 1796366796733,
+                "stop": 1796366800046,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_legend_completeness",
+                "status": "passed",
+                "duration": 4,
+                "start": 1796366800046,
+                "stop": 1796366800050,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_data_integrity",
+                "status": "passed",
+                "duration": 281,
+                "start": 1796366800050,
+                "stop": 1796366800332,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            }
+        ]
+    }
+}

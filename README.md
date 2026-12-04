@@ -1,5 +1,7 @@
 # 第五周 · 千问生成与执行地震分析流程
 
+最终交付产物通过十题原版 test.sh 复验，10/10 整题通过。产物采用第五周两份和第四周八份，见 [最终产物验收](results/week5/final-acceptance/README.md)。
+
 本周验证百炼 Qwen 3.5 Plus 根据原始题面和参考 Skill 生成流程图，再由 RSI Flow Platform 和 Spring Boot 调度。每个节点独立调用模型，Docker 执行生成代码和 SkillLearnBench 原版验收脚本。
 
 | 题目 | 人工 Skill 基线 | 模型自主编排 | 证据 |

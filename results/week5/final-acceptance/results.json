@@ -1,0 +1,92 @@
+[
+  {
+    "task": "earthquake-plate-calculation-5",
+    "source_run": "e2153a57-4140-4893-9236-b47994d63c5b",
+    "source": "week5-llm-artifact",
+    "verifier_exit": 0,
+    "reward": "1",
+    "checks": 8,
+    "passed": true
+  },
+  {
+    "task": "financial-analysis-1",
+    "source_run": "20261125-004055-e951df",
+    "source": "week4-platform-artifact",
+    "verifier_exit": 0,
+    "reward": "1",
+    "checks": 2,
+    "passed": true
+  },
+  {
+    "task": "financial-analysis-3",
+    "source_run": "20261125-004524-6b896b",
+    "source": "week4-platform-artifact",
+    "verifier_exit": 0,
+    "reward": "1",
+    "checks": 2,
+    "passed": true
+  },
+  {
+    "task": "weighted-gdp-calculation-1",
+    "source_run": "20261125-005144-c6b49e",
+    "source": "week4-platform-artifact",
+    "verifier_exit": 0,
+    "reward": "1",
+    "checks": 27,
+    "passed": true
+  },
+  {
+    "task": "weighted-gdp-calculation-5",
+    "source_run": "20261125-002513-f38f87",
+    "source": "week4-platform-artifact",
+    "verifier_exit": 0,
+    "reward": "1",
+    "checks": 25,
+    "passed": true
+  },
+  {
+    "task": "weighted-gdp-calculation-4",
+    "source_run": "20261124-202303-42cdb5",
+    "source": "week4-platform-artifact",
+    "verifier_exit": 0,
+    "reward": "1",
+    "checks": 27,
+    "passed": true
+  },
+  {
+    "task": "stock-data-visualization-1",
+    "source_run": "20261124-235639-135ea2",
+    "source": "week4-platform-artifact",
+    "verifier_exit": 0,
+    "reward": "1",
+    "checks": 15,
+    "passed": true
+  },
+  {
+    "task": "stock-data-visualization-2",
+    "source_run": "20261125-004434-2ad657",
+    "source": "week4-platform-artifact",
+    "verifier_exit": 0,
+    "reward": "1",
+    "checks": 15,
+    "passed": true
+  },
+  {
+    "task": "stock-data-visualization-3",
+    "source_run": "20261124-235733-c595ab",
+    "source": "week4-platform-artifact",
+    "verifier_exit": 0,
+    "reward": "1",
+    "checks": 15,
+    "passed": true
+  },
+  {
+    "task": "stock-data-visualization-4",
+    "source_run": "e6dd1500-c6b0-4a54-97ba-1ae987a6b2d6",
+    "source": "week5-llm-artifact",
+    "verifier_exit": 0,
+    "reward": "1",
+    "checks": 16,
+    "passed": true
+  }
+]

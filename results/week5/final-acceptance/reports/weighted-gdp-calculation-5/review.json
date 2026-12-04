@@ -1,0 +1,9 @@
+{
+  "task": "weighted-gdp-calculation-5",
+  "source_run": "20261125-002513-f38f87",
+  "source": "week4-platform-artifact",
+  "verifier_exit": 0,
+  "reward": "1",
+  "checks": 25,
+  "passed": true
+}

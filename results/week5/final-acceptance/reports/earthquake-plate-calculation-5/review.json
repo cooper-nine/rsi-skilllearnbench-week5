@@ -1,0 +1,9 @@
+{
+  "task": "earthquake-plate-calculation-5",
+  "source_run": "e2153a57-4140-4893-9236-b47994d63c5b",
+  "source": "week5-llm-artifact",
+  "verifier_exit": 0,
+  "reward": "1",
+  "checks": 8,
+  "passed": true
+}

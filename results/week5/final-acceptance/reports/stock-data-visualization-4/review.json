@@ -1,0 +1,9 @@
+{
+  "task": "stock-data-visualization-4",
+  "source_run": "e6dd1500-c6b0-4a54-97ba-1ae987a6b2d6",
+  "source": "week5-llm-artifact",
+  "verifier_exit": 0,
+  "reward": "1",
+  "checks": 16,
+  "passed": true
+}

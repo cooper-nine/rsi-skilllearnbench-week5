@@ -1,0 +1,62 @@
+[
+  {
+    "task": "earthquake-plate-calculation-5",
+    "source": "week5-llm-artifact",
+    "source_run": "e2153a57-4140-4893-9236-b47994d63c5b",
+    "artifact": "cases/earthquake-plate-calculation-5/answer.json"
+  },
+  {
+    "task": "financial-analysis-1",
+    "source": "week4-platform-artifact",
+    "source_run": "20261125-004055-e951df",
+    "artifact": "cases/financial-analysis-1/artifacts/answers.json"
+  },
+  {
+    "task": "financial-analysis-3",
+    "source": "week4-platform-artifact",
+    "source_run": "20261125-004524-6b896b",
+    "artifact": "cases/financial-analysis-3/artifacts/answers.json"
+  },
+  {
+    "task": "weighted-gdp-calculation-1",
+    "source": "week4-platform-artifact",
+    "source_run": "20261125-005144-c6b49e",
+    "artifact": "cases/weighted-gdp-calculation-1/artifacts/gdp.xlsx"
+  },
+  {
+    "task": "weighted-gdp-calculation-5",
+    "source": "week4-platform-artifact",
+    "source_run": "20261125-002513-f38f87",
+    "artifact": "cases/weighted-gdp-calculation-5/artifacts/gdp.xlsx"
+  },
+  {
+    "task": "weighted-gdp-calculation-4",
+    "source": "week4-platform-artifact",
+    "source_run": "20261124-202303-42cdb5",
+    "artifact": "cases/weighted-gdp-calculation-4/artifacts/gdp.xlsx"
+  },
+  {
+    "task": "stock-data-visualization-1",
+    "source": "week4-platform-artifact",
+    "source_run": "20261124-235639-135ea2",
+    "artifact": "cases/stock-data-visualization-1/artifacts/output"
+  },
+  {
+    "task": "stock-data-visualization-2",
+    "source": "week4-platform-artifact",
+    "source_run": "20261125-004434-2ad657",
+    "artifact": "cases/stock-data-visualization-2/artifacts/output"
+  },
+  {
+    "task": "stock-data-visualization-3",
+    "source": "week4-platform-artifact",
+    "source_run": "20261124-235733-c595ab",
+    "artifact": "cases/stock-data-visualization-3/artifacts/output"
+  },
+  {
+    "task": "stock-data-visualization-4",
+    "source": "week5-llm-artifact",
+    "source_run": "e6dd1500-c6b0-4a54-97ba-1ae987a6b2d6",
+    "artifact": "cases/stock-data-visualization-4/artifacts/output"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "task": "stock-data-visualization-2",
+  "source_run": "20261125-004434-2ad657",
+  "source": "week4-platform-artifact",
+  "verifier_exit": 0,
+  "reward": "1",
+  "checks": 15,
+  "passed": true
+}
